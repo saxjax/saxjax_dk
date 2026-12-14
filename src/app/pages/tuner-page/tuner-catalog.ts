@@ -1,8 +1,11 @@
 /**
  * saxjaxTuner Feature & Exercise Catalog
  *
- * Toggle `enabled: true/false` to show/hide features and exercises
- * on the website as they become tested and available in the app.
+ * Set `status: 'hidden'` to hide a feature or exercise on the website
+ * until it is tested and available in the app.
+ *
+ * App 3.13 ships exactly 8 drills: HUNT, SNIPE, DRIFT, SWELL, BRIDGE, BLEND, SPRINT, WAVE.
+ * Everything else is `hidden`.
  */
 
 // ── Exercise Status ──────────────────────────────────────────────
@@ -36,12 +39,30 @@ export interface Feature {
 // ── Exercises ────────────────────────────────────────────────────
 
 export const EXERCISES: Exercise[] = [
-  // ── Core (13) ──────────────────────────────────────────────────
+  // ── Core (8 drills in app 3.13; others hidden) ─────────────────
+  {
+    id: 'swell',
+    name: 'SWELL',
+    tagline: 'Pitch through dynamics',
+    description: 'Stay in tune through pp–ff–pp. Most players go flat soft and sharp loud — SWELL catches it.',
+    tier: 'core',
+    status: 'experimental',
+    icon: '🎚️',
+  },
+  {
+    id: 'blend',
+    name: 'BLEND',
+    tagline: 'Intervals against a drone',
+    description: 'Tune intervals against a just-intonation drone and hear the beats disappear.',
+    tier: 'core',
+    status: 'experimental',
+    icon: '🎼',
+  },
   {
     id: 'snipe',
     name: 'SNIPE',
     tagline: 'Lock the first attack',
-    description: 'Single-note long tones — nail your pitch from the very first moment.',
+    description: 'Hit the note in tune from the very first attack. Scores the first 150 ms of every note.',
     tier: 'core',
     status: 'experimental',
     icon: '🎯',
@@ -52,7 +73,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Match ghost curves',
     description: 'Replay a previous intonation curve and try to match it exactly.',
     tier: 'core',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🪞',
   },
   {
@@ -61,7 +82,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Heal weak notes',
     description: 'AI identifies your weakest notes and builds a targeted training zone.',
     tier: 'core',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🥋',
   },
   {
@@ -70,14 +91,15 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Beat-synced pitch',
     description: 'Control your intonation in rhythm — pitch accuracy meets timing.',
     tier: 'core',
-    status: 'experimental',
+    status: 'hidden',
     icon: '💓',
   },
   {
     id: 'hunt',
     name: 'HUNT',
     tagline: 'Find the note blind',
-    description: 'The app plays a mystery tone — you hear it, find it on your instrument, and hold it in tune to confirm. No note names, no visual hints. Scores your approach, hold quality, and search speed. Adapts difficulty from 4 to 12 targets and prioritises your historically weakest notes.',
+    description:
+      'The app plays a mystery tone — you hear it, find it on your instrument, and hold it in tune to confirm. No note names, no visual hints. Scores your approach, hold quality, and search speed. Adapts difficulty from 4 to 12 targets and prioritises your historically weakest notes.',
     tier: 'core',
     status: 'verified',
     icon: '🔍',
@@ -86,7 +108,7 @@ export const EXERCISES: Exercise[] = [
     id: 'drift',
     name: 'DRIFT',
     tagline: 'Sustain stability',
-    description: 'Hold a perfectly centered pitch as long as possible without wandering.',
+    description: 'Hold long tones centred without wandering.',
     tier: 'core',
     status: 'experimental',
     icon: '🌊',
@@ -97,14 +119,14 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Center under pressure',
     description: 'Stay in tune while the heat rises — the longer you hold, the hotter it gets.',
     tier: 'core',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '🔥',
   },
   {
     id: 'sprint',
     name: 'SPRINT',
-    tagline: 'Fast target practice',
-    description: 'Rapid-fire weak note targeting — hit as many problem notes as you can.',
+    tagline: 'Fast reset',
+    description: 'Reset quickly after a wrong note and get straight back in tune.',
     tier: 'core',
     status: 'experimental',
     icon: '⚡',
@@ -115,7 +137,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Beat your history',
     description: 'A/B comparison against your own past performance.',
     tier: 'core',
-    status: 'experimental',
+    status: 'hidden',
     icon: '📡',
   },
   {
@@ -124,7 +146,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Balance all notes',
     description: 'Even out your deviation across the full chromatic spectrum.',
     tier: 'core',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '🔮',
   },
   {
@@ -142,7 +164,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Multi-lane consistency',
     description: 'Build consistency across multiple note lanes simultaneously.',
     tier: 'core',
-    status: 'experimental',
+    status: 'hidden',
     icon: '📊',
   },
   {
@@ -151,18 +173,18 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Session inspection',
     description: 'Diagnostic awareness — inspect your whole session for patterns.',
     tier: 'core',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🔬',
   },
 
-  // ── Advanced (23) ──────────────────────────────────────────────
+  // ── Advanced (hidden) ──────────────────────────────────────────────
   {
     id: 'gravity',
     name: 'GRAVITY',
     tagline: 'Fight the pull',
     description: 'Resist pitch gravity while notes try to pull you off center.',
     tier: 'advanced',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '🌑',
   },
   {
@@ -171,7 +193,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Zoom into detail',
     description: 'Progressive zoom into finer and finer cent accuracy.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🔭',
   },
   {
@@ -180,7 +202,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Connect the pitches',
     description: 'Navigate a star map of notes — connect them in tune.',
     tier: 'advanced',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '✨',
   },
   {
@@ -189,7 +211,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Rise and fall',
     description: 'Control crescendo/diminuendo while maintaining perfect pitch.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🌙',
   },
   {
@@ -198,7 +220,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Grow your tone',
     description: 'Expand from a single note into rich, stable resonance.',
     tier: 'advanced',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '🌸',
   },
   {
@@ -207,7 +229,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Climb the registers',
     description: 'Maintain intonation accuracy as you move through registers.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🏔️',
   },
   {
@@ -216,7 +238,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Interleave patterns',
     description: 'Weave between notes in complex melodic patterns.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🧵',
   },
   {
@@ -225,7 +247,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Explosive control',
     description: 'Master dramatic dynamic shifts without losing pitch center.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🌋',
   },
   {
@@ -234,7 +256,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Find true north',
     description: 'Navigate interval relationships with directional precision.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🧭',
   },
   {
@@ -243,7 +265,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Uncover patterns',
     description: 'Dig into your practice history to find buried habit patterns.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🦴',
   },
   {
@@ -252,7 +274,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Navigate landscapes',
     description: 'Traverse varying musical terrain with consistent intonation.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🏜️',
   },
   {
@@ -261,7 +283,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Smooth transitions',
     description: 'Create silky-smooth legato connections between notes.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🎀',
   },
   {
@@ -270,7 +292,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Play through uncertainty',
     description: 'Maintain accuracy when visual feedback fades away.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🌫️',
   },
   {
@@ -279,15 +301,15 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Full range mastery',
     description: 'Achieve consistent quality across your entire range.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🌈',
   },
   {
     id: 'bridge',
     name: 'BRIDGE',
-    tagline: 'Cross the break',
-    description: 'Master register transitions and break points.',
-    tier: 'advanced',
+    tagline: 'Land intervals in tune',
+    description: 'Move between two notes and land the second one in tune, every time.',
+    tier: 'core',
     status: 'experimental',
     icon: '🌉',
   },
@@ -297,7 +319,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Circular patterns',
     description: 'Maintain pitch while cycling through circular note sequences.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🪐',
   },
   {
@@ -306,7 +328,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Follow the ghost',
     description: 'Shadow a reference performance and match every nuance.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '👤',
   },
   {
@@ -315,7 +337,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Decode the pattern',
     description: 'Figure out the hidden pitch pattern and reproduce it.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🔐',
   },
   {
@@ -324,7 +346,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Race against time',
     description: 'Achieve target accuracy before the clock runs out.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '⏱️',
   },
   {
@@ -333,7 +355,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Connect everything',
     description: 'Link multiple skills together in compound challenges.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🔗',
   },
   {
@@ -342,7 +364,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Guide yourself home',
     description: 'Return to center pitch from increasingly wild deviations.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🗼',
   },
   {
@@ -351,7 +373,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Smooth portamento',
     description: 'Control pitch glides with precision between target notes.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🪂',
   },
   {
@@ -360,18 +382,18 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Build the picture',
     description: 'Piece together a complete intonation picture from fragments.',
     tier: 'advanced',
-    status: 'experimental',
+    status: 'hidden',
     icon: '🧩',
   },
 
-  // ── Game Theory (6) ────────────────────────────────────────────
+  // ── Game Theory (hidden) ────────────────────────────────────────────
   {
     id: 'duel',
     name: 'DUEL',
     tagline: 'Beat your best',
     description: 'Zero-sum competition against your personal best — dominant strategy training.',
     tier: 'game-theory',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '⚔️',
   },
   {
@@ -380,7 +402,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Bid on improvement',
     description: 'Allocate practice tokens to notes by priority — mechanism design for practice time.',
     tier: 'game-theory',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '💰',
   },
   {
@@ -389,7 +411,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Coalition training',
     description: 'Group registers into cooperative alliances — improve them together.',
     tier: 'game-theory',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '🤝',
   },
   {
@@ -398,7 +420,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'AI competition',
     description: 'Compete against an AI opponent calibrated to your skill level.',
     tier: 'game-theory',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '🤖',
   },
   {
@@ -407,7 +429,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Optimal allocation',
     description: 'Find the Pareto-optimal balance for distributing practice time.',
     tier: 'game-theory',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '📈',
   },
   {
@@ -416,7 +438,7 @@ export const EXERCISES: Exercise[] = [
     tagline: 'Negotiate balance',
     description: 'Nash bargaining for register balance — find the equilibrium.',
     tier: 'game-theory',
-    status: 'aspiring',
+    status: 'hidden',
     icon: '📜',
   },
 ]
@@ -498,8 +520,7 @@ export const FEATURES: Feature[] = [
     id: 'concept-explainer',
     name: 'Progressive Concept Explainer',
     headline: 'Theory when you need it',
-    description:
-      'Drip-feeds music theory concepts as they become relevant — tracks what you\'ve already learned.',
+    description: "Drip-feeds music theory concepts as they become relevant — tracks what you've already learned.",
     category: 'intelligence',
     status: 'released',
     icon: '📚',
@@ -510,8 +531,7 @@ export const FEATURES: Feature[] = [
     id: 'multi-algorithm',
     name: '5 Pitch Detection Algorithms',
     headline: 'Professional-grade accuracy',
-    description:
-      'HPS, YIN FFT, FFT Direct Peak, AudioKit, and Adaptive — choose the best for your instrument.',
+    description: 'HPS, YIN FFT, FFT Direct Peak, AudioKit, and Adaptive — choose the best for your instrument.',
     category: 'tuning',
     status: 'released',
     icon: '🎯',
@@ -520,8 +540,7 @@ export const FEATURES: Feature[] = [
     id: 'deep-bass',
     name: 'Deep Bass Detection',
     headline: 'Low register accuracy',
-    description:
-      'Specialized low-register pitch correction with octave-jump prevention for bass instruments.',
+    description: 'Specialized low-register pitch correction with octave-jump prevention for bass instruments.',
     category: 'tuning',
     status: 'released',
     icon: '🎵',
@@ -530,8 +549,7 @@ export const FEATURES: Feature[] = [
     id: 'calibration',
     name: 'Algorithm Calibration',
     headline: 'Fine-tune your detector',
-    description:
-      'Per-algorithm frequency correction factors with auto-calibration from test tones.',
+    description: 'Per-algorithm frequency correction factors with auto-calibration from test tones.',
     category: 'tuning',
     status: 'released',
     icon: '⚙️',
@@ -547,7 +565,35 @@ export const FEATURES: Feature[] = [
     icon: '🎹',
   },
 
+  {
+    id: 'quick-tune',
+    name: 'Quick Tune',
+    headline: 'Tune up in seconds',
+    description: 'A fast tuning view with a just-intonation drone to tune against.',
+    category: 'tuning',
+    status: 'released',
+    icon: '⚡',
+  },
+  {
+    id: 'temperament-drills',
+    name: 'Temperament-aware drills',
+    headline: 'Drills that know your horn',
+    description: 'Every drill follows your instrument range and your chosen temperament.',
+    category: 'tuning',
+    status: 'released',
+    icon: '🎚️',
+  },
+
   // Audio
+  {
+    id: 'click-free-audio',
+    name: 'Click-free audio & stable mic switching',
+    headline: 'AirPods and Bluetooth just work',
+    description: 'Clean, click-free reference tones and stable switching between AirPods, Bluetooth and built-in mics.',
+    category: 'audio',
+    status: 'released',
+    icon: '🎧',
+  },
   {
     id: 'daw-mixer',
     name: 'DAW-Style Mixer',
@@ -579,8 +625,7 @@ export const FEATURES: Feature[] = [
     id: 'device-profiles',
     name: 'Per-Device Mic Profiles',
     headline: 'Smart mic adaptation',
-    description:
-      'Remembers gain, sensitivity, and boost settings for each microphone or audio device you use.',
+    description: 'Remembers gain, sensitivity, and boost settings for each microphone or audio device you use.',
     category: 'audio',
     status: 'released',
     icon: '🎙️',
@@ -591,8 +636,7 @@ export const FEATURES: Feature[] = [
     id: 'session-analytics',
     name: 'Session Analytics',
     headline: 'Deep practice data',
-    description:
-      'Duration, in-tune %, deviation stats, note distribution, detected range — per session.',
+    description: 'Duration, in-tune %, deviation stats, note distribution, detected range — per session.',
     category: 'analytics',
     status: 'released',
     icon: '📊',
@@ -601,8 +645,7 @@ export const FEATURES: Feature[] = [
     id: 'trend-analysis',
     name: 'Cross-Session Trends',
     headline: 'Track real progress',
-    description:
-      'See if you\'re improving, stable, or declining — per instrument, per piece, over weeks and months.',
+    description: "See if you're improving, stable, or declining — per instrument, per piece, over weeks and months.",
     category: 'analytics',
     status: 'released',
     icon: '📈',
@@ -611,8 +654,7 @@ export const FEATURES: Feature[] = [
     id: 'journey-meter',
     name: 'Journey Meter',
     headline: 'Lifetime progression',
-    description:
-      '11 levels from Curious Beginner to Virtuoso — track your 10,000-hour journey and beyond.',
+    description: '11 levels from Curious Beginner to Virtuoso — track your 10,000-hour journey and beyond.',
     category: 'analytics',
     status: 'released',
     icon: '🏆',
@@ -632,8 +674,7 @@ export const FEATURES: Feature[] = [
     id: 'icloud-sync',
     name: 'iCloud Sync',
     headline: 'Practice anywhere',
-    description:
-      'Settings, instrument profiles, and recordings sync across all your Apple devices.',
+    description: 'Settings, instrument profiles, and recordings sync across all your Apple devices.',
     category: 'cloud',
     status: 'released',
     icon: '☁️',
@@ -642,18 +683,26 @@ export const FEATURES: Feature[] = [
 
 // ── Helpers ──────────────────────────────────────────────────────
 
+/** Display order of the drills shipped in app 3.13. */
+const DRILL_ORDER = ['hunt', 'snipe', 'drift', 'swell', 'bridge', 'blend', 'sprint', 'wave']
+
+const drillRank = (e: Exercise): number => {
+  const i = DRILL_ORDER.indexOf(e.id)
+  return i === -1 ? DRILL_ORDER.length : i
+}
+
 export function visibleExercises(): Exercise[] {
-  return EXERCISES.filter(e => e.status !== 'hidden')
+  return EXERCISES.filter((e) => e.status !== 'hidden').sort((a, b) => drillRank(a) - drillRank(b))
 }
 
 export function visibleFeatures(): Feature[] {
-  return FEATURES.filter(f => f.status !== 'hidden')
+  return FEATURES.filter((f) => f.status !== 'hidden')
 }
 
 export function exercisesByTier(tier: Exercise['tier']): Exercise[] {
-  return visibleExercises().filter(e => e.tier === tier)
+  return visibleExercises().filter((e) => e.tier === tier)
 }
 
 export function featuresByCategory(category: Feature['category']): Feature[] {
-  return visibleFeatures().filter(f => f.category === category)
+  return visibleFeatures().filter((f) => f.category === category)
 }
