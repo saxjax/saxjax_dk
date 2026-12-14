@@ -9,6 +9,20 @@
         {{ stats.exercises }} gamified exercises, AI coaching, and equipment diagnostics — in one practice platform.
       </p>
       <a class="hero__cta" [href]="appStoreUrl" target="_blank" rel="noopener noreferrer"> Start Your First Workout </a>
+      <aside class="release-note" aria-label="New in version 3.13">
+        <span class="release-note__badge">New in 3.13</span>
+        <p class="release-note__lead">
+          Most tuners tell you you're sharp or flat. saxjax tuner trains you to stop being sharp or flat.
+        </p>
+        <p class="release-note__text">
+          8 drills that listen and score you, Quick Tune with a just-intonation drone, drills that follow your
+          instrument range and temperament, a larger readable screen, click-free audio, stable AirPods/Bluetooth
+          switching.
+        </p>
+        <a class="release-note__price" [href]="appStoreUrl" target="_blank" rel="noopener noreferrer">
+          9 kr, one-time, no subscription →
+        </a>
+      </aside>
     </div>
     <div class="hero__phone">
       <img [src]="screenshots[0].src" [alt]="screenshots[0].alt" class="hero__phone-img" loading="eager" />
@@ -18,8 +32,8 @@
   <!-- STATS BAR -->
   <section class="stats-bar">
     <div class="stats-bar__item">
-      <span class="stats-bar__number">{{ stats.exercises }}+</span>
-      <span class="stats-bar__label">Practice Exercises</span>
+      <span class="stats-bar__number">{{ stats.exercises }}</span>
+      <span class="stats-bar__label">Scored Drills</span>
     </div>
     <div class="stats-bar__item">
       <span class="stats-bar__number">{{ stats.algorithms }}</span>
@@ -56,8 +70,8 @@
         <div class="value__icon">🎮</div>
         <h3>{{ stats.exercises }} Gamified Drills</h3>
         <p>
-          From HUNT (find the note blind) to FORGE (stay centered under pressure) — exercises that feel like gameplay,
-          not homework.
+          From HUNT (find the note blind) to BLEND (intervals against a drone) — drills that listen, score you, and feel
+          like gameplay, not homework.
         </p>
       </div>
       <div class="value__card">
@@ -169,14 +183,14 @@
   <section class="exercises">
     <h2 class="section-title">The Practice Gym</h2>
     <p class="section-subtitle">
-      {{ stats.exercises }} exercises across three tiers. Each one targets a specific skill — pitch accuracy, ear
-      training, dynamic control, register balance. Pick one or let the AI coach assign your workout.
+      {{ stats.exercises }} drills. Each one listens, scores you, and targets one skill — first attack, sustain,
+      dynamics, intervals, vibrato. Every drill follows your instrument range and chosen temperament.
     </p>
 
     @if (coreExercises.length > 0) {
       <h3 class="tier-title">🥋 Core — {{ coreExercises.length }} Exercises</h3>
       <p class="tier-description">
-        Master the fundamentals: long tones, ear training, vibrato control, pitch stability, and chromatic balance.
+        The fundamentals: ear training, first attack, long tones, dynamics, intervals, fast reset, and vibrato.
       </p>
       <div class="exercise-grid">
         @for (ex of coreExercises; track ex.id) {

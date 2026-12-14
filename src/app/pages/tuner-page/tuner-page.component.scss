@@ -151,6 +151,51 @@ $max-content: 1100px;
   }
 }
 
+// ── Release note (3.13) ──────────────────────────────────────────
+.release-note {
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.25rem;
+  max-width: 34rem;
+  background: rgba($card-bg, 0.75);
+  border: 1px solid $card-border;
+  border-left: 3px solid $accent;
+  border-radius: $radius;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: left;
+
+  &__badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $accent;
+    margin-bottom: 0.4rem;
+  }
+
+  &__lead {
+    margin: 0 0 0.4rem;
+    color: $text-primary;
+    font-weight: 600;
+  }
+
+  &__text {
+    margin: 0 0 0.5rem;
+    color: $text-secondary;
+  }
+
+  &__price {
+    color: $accent;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 // ── Stats Bar ────────────────────────────────────────────────────
 .stats-bar {
   display: flex;

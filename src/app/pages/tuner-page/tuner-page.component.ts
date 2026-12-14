@@ -3,12 +3,12 @@ import { Component } from '@angular/core'
 import { routeTransition } from '../../animations/route-transition'
 import { StageBackgroundComponent } from './stage-background/stage-background.component'
 import {
-    exercisesByTier,
-    featuresByCategory,
-    visibleExercises,
-    visibleFeatures,
-    type Exercise,
-    type Feature,
+  exercisesByTier,
+  featuresByCategory,
+  visibleExercises,
+  visibleFeatures,
+  type Exercise,
+  type Feature,
 } from './tuner-catalog'
 
 @Component({
@@ -32,7 +32,7 @@ export class TunerPageComponent {
   readonly analyticsFeatures = featuresByCategory('analytics')
   readonly cloudFeatures = featuresByCategory('cloud')
 
-  readonly appStoreUrl = 'https://apps.apple.com/dk/app/saxjax-tuner/id1257573809'
+  readonly appStoreUrl = 'https://apps.apple.com/app/id1257573809'
 
   readonly quickStartSteps = [
     {
