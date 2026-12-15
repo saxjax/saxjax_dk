@@ -1,0 +1,80 @@
+# Build the Angular site and upload it to one.com over SFTP.
+# Runs on every push to main, or by hand (Actions → Deploy saxjax.dk → Run workflow).
+#
+# Setup (once): GitHub → Settings → Secrets and variables → Actions → New repository secret
+#   SFTP_PASSWORD = the one.com SFTP password
+#
+# Safe by design: files are overwritten, nothing on the server is deleted
+# (so /learn and other folders outside the build stay untouched).
+name: Deploy saxjax.dk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-saxjax-dk
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SFTP_HOST: ssh.saxjax.dk
+  SFTP_USER: saxjax.dk
+  REMOTE_DIR: /customers/5/e/9/saxjax.dk/httpd.www
+  # one.com host key (ed25519), verified against DNSSEC-signed SSHFP records.
+  # If one.com rotates it, update this line; never disable host key checks.
+  SFTP_HOST_KEY: ssh.saxjax.dk ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHqIQzp1R9ZzoL0Mw4ERjRBsiHP10j8LkY8ch8C/vtyt
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec ng build --configuration production
+
+      - name: Check secret
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then
+            echo "::error::Add the SFTP_PASSWORD repository secret first."
+            exit 1
+          fi
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload to one.com (overwrite, no delete)
+        env:
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SFTP_HOST_KEY" > ~/.ssh/known_hosts
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
+          set cmd:fail-exit true
+          set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          cd $REMOTE_DIR
+          mirror -R --verbose --parallel=4 dist/browser/ .
+          bye
+          EOF
+
+      - name: Check live site
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://saxjax.dk/saxjaxtuner)
+          echo "https://saxjax.dk/saxjaxtuner → HTTP $code"
+          [ "$code" = 200 ]
