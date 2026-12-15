@@ -1,26 +1,23 @@
-@use '../../../../src/assets/colorpallettes/color-pallette.scss' as cp;
-
-// ── Variables ────────────────────────────────────────────────────
-$radius: 12px;
-$radius-lg: 20px;
-$card-bg: #1a1a2e;
-$card-bg-hover: #1e1e36;
-$card-border: rgba(255, 255, 255, 0.06);
-$card-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+// ── Tokens ───────────────────────────────────────────────────────
+$radius: 14px;
+$radius-lg: 22px;
+$card-bg: rgb(26 26 46 / 78%);
+$card-border: rgb(255 255 255 / 8%);
 $text-primary: #f0f0f5;
-$text-secondary: rgba(240, 240, 245, 0.65);
-$text-muted: rgba(240, 240, 245, 0.45);
-$surface: #0f0f1a;
-$surface-raised: #161625;
-$accent: cp.$blue-bg-4;
-$accent-glow: rgba(cp.$blue-bg-4, 0.2);
-$section-gap: 6.5rem;
+$text-secondary: rgb(240 240 245 / 70%);
+$text-muted: rgb(240 240 245 / 50%);
+$accent: #0080ff;
+$accent-soft: rgb(0 128 255 / 18%);
+$green: #3ddc84;
+$amber: #ffb347;
 $max-content: 1100px;
+$ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
 
-// ── Page Container ───────────────────────────────────────────────
-.tuner-page {
+// ── Page ─────────────────────────────────────────────────────────
+.tuner-page,
+.detail {
   font-family:
-    'Inter',
+    Inter,
     -apple-system,
     BlinkMacSystemFont,
     'Segoe UI',
@@ -28,822 +25,661 @@ $max-content: 1100px;
     sans-serif;
   color: $text-primary;
   line-height: 1.6;
-  background: transparent;
+}
+
+.tuner-page {
   position: relative;
   z-index: 1;
   overflow-y: auto;
-  scroll-behavior: smooth;
+
+  &--locked {
+    overflow: hidden;
+  }
 }
 
-// ── Section Titles ───────────────────────────────────────────────
+.block {
+  max-width: $max-content;
+  margin: 0 auto;
+  padding: 72px 24px 0;
+}
+
 .section-title {
-  font-size: 2.4rem;
+  font-size: 35.2px;
   font-weight: 800;
   text-align: center;
   letter-spacing: -0.02em;
-  margin: 0 0 0.6rem;
+  margin: 0 0 8px;
   background: linear-gradient(135deg, $text-primary 0%, $accent 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .section-subtitle {
   text-align: center;
-  font-size: 1.1875rem;
   color: $text-secondary;
-  max-width: 640px;
-  margin: 0 auto 2.5rem;
-  line-height: 1.7;
+  margin: 0 auto 32px;
+  max-width: 520px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 // ── Hero ─────────────────────────────────────────────────────────
 .hero {
-  background: transparent;
-  padding: 5rem 2rem 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3rem;
+  gap: 56px;
   max-width: $max-content;
   margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(ellipse at 30% 50%, rgba(cp.$blue-bg-4, 0.05) 0%, transparent 60%);
-    pointer-events: none;
-  }
+  padding: 80px 24px 16px;
 
   &__content {
     flex: 1;
     max-width: 520px;
-    z-index: 1;
+  }
+
+  &__badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $accent;
+    background: $accent-soft;
+    padding: 4px 11.2px;
+    border-radius: 99px;
+    margin-bottom: 16px;
   }
 
   &__title {
-    font-size: 3.4rem;
+    font-size: 54.4px;
     font-weight: 900;
     letter-spacing: -0.03em;
-    margin: 0 0 0.4rem;
     line-height: 1.1;
+    margin: 0 0 16px;
     background: linear-gradient(135deg, #fff 0%, $accent 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  &__tagline {
-    font-size: 1.6rem;
-    font-weight: 400;
-    color: $text-secondary;
-    margin: 0 0 1rem;
-    letter-spacing: 0.01em;
-  }
-
-  &__subtitle {
-    font-size: 1.125rem;
-    color: $text-muted;
-    margin: 0 0 2rem;
-    line-height: 1.6;
+  &__promise {
+    font-size: 23.2px;
+    line-height: 1.45;
+    color: $text-primary;
+    margin: 0 0 32px;
   }
 
   &__cta {
     display: inline-block;
-    background: linear-gradient(135deg, $accent 0%, cp.$blue-bg-3 100%);
+    background: linear-gradient(135deg, $accent 0%, #06c 100%);
     color: #fff;
-    padding: 0.9rem 2.2rem;
+    padding: 14.4px 35.2px;
     border-radius: 50px;
-    font-size: 1.05rem;
+    font-size: 16.8px;
     font-weight: 700;
     text-decoration: none;
-    letter-spacing: 0.01em;
+    box-shadow: 0 4px 20px rgb(0 128 255 / 30%);
     transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-    box-shadow: 0 4px 20px rgba(cp.$blue-bg-4, 0.3);
+      transform 0.2s $ease-out,
+      box-shadow 0.2s $ease-out;
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(cp.$blue-bg-4, 0.45);
+      box-shadow: 0 8px 30px rgb(0 128 255 / 45%);
     }
   }
 
-  &__phone {
-    flex-shrink: 0;
-    z-index: 1;
-  }
-
-  &__phone-img {
-    width: 260px;
-    height: auto;
-    border-radius: $radius-lg;
-    box-shadow:
-      0 20px 60px rgba(0, 0, 0, 0.5),
-      0 0 40px rgba(cp.$blue-bg-4, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-}
-
-// ── Release note (3.13) ──────────────────────────────────────────
-.release-note {
-  margin: 1.75rem 0 0;
-  padding: 1rem 1.25rem;
-  max-width: 34rem;
-  background: rgba($card-bg, 0.75);
-  border: 1px solid $card-border;
-  border-left: 3px solid $accent;
-  border-radius: $radius;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  text-align: left;
-
-  &__badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: $accent;
-    margin-bottom: 0.4rem;
-  }
-
-  &__lead {
-    margin: 0 0 0.4rem;
-    color: $text-primary;
-    font-weight: 600;
-  }
-
-  &__text {
-    margin: 0 0 0.5rem;
-    color: $text-secondary;
-  }
-
-  &__price {
-    color: $accent;
-    font-weight: 600;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-}
-
-// ── Stats Bar ────────────────────────────────────────────────────
-.stats-bar {
-  display: flex;
-  justify-content: space-around;
-  background: rgba($surface-raised, 0.85);
-  border-top: 1px solid $card-border;
-  border-bottom: 1px solid $card-border;
-  padding: 1.8rem 1rem;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  max-width: $max-content;
-  margin: 0 auto;
-
-  &__item {
-    text-align: center;
-    min-width: 100px;
-  }
-
-  &__number {
-    display: block;
-    font-size: 2.4rem;
-    font-weight: 900;
-    color: $accent;
-    letter-spacing: -0.02em;
-  }
-
-  &__label {
-    font-size: 1rem;
+  &__note {
+    font-size: 14.4px;
     color: $text-muted;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 600;
+    margin: 12px 0 0;
+  }
+
+  &__phone img {
+    width: 270px;
+    display: block;
+    border-radius: 34px;
   }
 }
 
-// ── Value Proposition ────────────────────────────────────────────
-.value {
-  padding: $section-gap 2rem;
-  max-width: $max-content;
-  margin: 0 auto;
+// ── Clickable things (shared) ────────────────────────────────────
+%pressable {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition:
+    transform 0.22s $ease-out,
+    box-shadow 0.22s $ease-out,
+    border-color 0.22s $ease-out,
+    background 0.22s $ease-out;
 
-  &__cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.4rem;
-    max-width: 900px;
-    margin: 0 auto;
+  &:hover {
+    transform: translateY(-3px);
   }
 
-  &__card {
-    background: $card-bg;
-    border: 1px solid $card-border;
-    border-radius: $radius;
-    padding: 2rem 1.6rem;
-    transition:
-      transform 0.2s ease,
-      border-color 0.2s ease;
+  &:active {
+    transform: scale(0.97);
+  }
 
-    &:hover {
-      transform: translateY(-3px);
-      border-color: rgba($accent, 0.3);
-    }
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+  }
+}
 
-    h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 0.8rem 0 0.5rem;
-      color: $text-primary;
-    }
+.shot-button {
+  @extend %pressable;
 
-    p {
-      font-size: 1.0625rem;
-      color: $text-secondary;
-      margin: 0;
-      line-height: 1.6;
-    }
+  padding: 0;
+  border: 1px solid $card-border;
+  background: none;
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 50%);
+
+  &:hover {
+    box-shadow: 0 24px 70px rgb(0 128 255 / 25%);
+  }
+}
+
+// ── Cards ────────────────────────────────────────────────────────
+.card-grid {
+  display: grid;
+  gap: 16px;
+
+  &--drills {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  &--features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  @extend %pressable;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4.8px;
+  text-align: left;
+  padding: 20px 20px 17.6px;
+  background: $card-bg;
+  border: 1px solid $card-border;
+  border-radius: $radius;
+
+  &:hover {
+    border-color: rgb(0 128 255 / 45%);
+    box-shadow: 0 10px 30px rgb(0 128 255 / 15%);
+  }
+
+  &--active {
+    border-color: $accent;
   }
 
   &__icon {
-    font-size: 2.4rem;
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba($accent, 0.1);
-    border-radius: 12px;
+    font-size: 25.6px;
+    line-height: 1;
+    margin-bottom: 5.6px;
+  }
+
+  &__name {
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-size: 16.8px;
+
+    &--feature {
+      letter-spacing: 0;
+    }
+  }
+
+  &__line {
+    color: $text-secondary;
+    font-size: 15.2px;
+    line-height: 1.45;
+    flex: 1;
+  }
+
+  &__badge {
+    margin-top: 8px;
+    font-size: 10.9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2.4px 8.8px;
+    border-radius: 99px;
+    color: $green;
+    background: rgb(61 220 132 / 14%);
+
+    &--new {
+      color: $amber;
+      background: rgb(255 179 71 / 14%);
+    }
+
+    &--soon {
+      color: $accent;
+      background: $accent-soft;
+    }
+  }
+
+  &__more {
+    position: absolute;
+    top: 14.4px;
+    right: 16px;
+    color: $text-muted;
+    font-size: 19.2px;
+    transition:
+      transform 0.25s $ease-out,
+      color 0.25s;
+  }
+
+  &:hover &__more,
+  &--active &__more {
+    color: $accent;
+    transform: rotate(90deg);
   }
 }
 
-// ── Screenshot Showcase ──────────────────────────────────────────
-.showcase {
-  padding: $section-gap 2rem;
-  max-width: $max-content;
-  margin: 0 auto;
+// ── Gallery ──────────────────────────────────────────────────────
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
 
-  &__viewer {
-    max-width: 600px;
-    margin: 0 auto;
-  }
+  &__item {
+    border-radius: 18px;
 
-  &__main {
-    background: #000;
-    border-radius: $radius-lg;
-    overflow: hidden;
-    padding: 1rem;
-    border: 1px solid $card-border;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    display: flex;
-    justify-content: center;
+    img {
+      width: 100%;
+      display: block;
+    }
   }
+}
+
+// ── About / CTA ──────────────────────────────────────────────────
+.about {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: 760px;
 
   &__image {
-    max-height: 560px;
-    width: auto;
-    max-width: 100%;
+    width: 220px;
     border-radius: $radius;
-    transition: opacity 0.3s ease;
+    object-fit: cover;
   }
 
-  &__caption {
-    text-align: center;
-    font-size: 1.0625rem;
+  &__text {
     color: $text-secondary;
-    font-style: italic;
-    margin: 1.2rem 0;
-    min-height: 2.4em;
+    font-size: 16.8px;
+    margin: 0;
+  }
+}
+
+.cta {
+  text-align: center;
+  padding: 80px 24px 64px;
+
+  &__title {
+    font-size: 30.4px;
+    font-weight: 800;
+    margin: 0 0 24px;
   }
 
-  &__thumbs {
-    display: flex;
-    justify-content: center;
-    gap: 0.8rem;
+  &__privacy {
+    display: inline-block;
+    margin-top: 40px;
+    color: $text-muted;
+    font-size: 13.6px;
   }
+}
 
-  &__thumb {
-    width: 72px;
-    height: 72px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 2px solid transparent;
-    cursor: pointer;
-    opacity: 0.5;
-    transition: all 0.2s ease;
-    background: #000;
-    padding: 0;
+// ── Detail panel (dialog) ────────────────────────────────────────
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(5 5 15 / 72%);
+  backdrop-filter: blur(6px);
 
-    &--active {
-      border-color: $accent;
-      opacity: 1;
-      box-shadow: 0 0 12px rgba($accent, 0.3);
+  &__panel {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    padding: 32px;
+    background: #14142a;
+    border: 1px solid rgb(0 128 255 / 35%);
+    border-radius: $radius-lg;
+    box-shadow:
+      0 30px 90px rgb(0 0 0 / 60%),
+      0 0 60px rgb(0 128 255 / 12%);
+
+    &--shot {
+      width: auto;
+      padding: 60px 24px 16px;
+      text-align: center;
     }
+  }
+
+  &__close {
+    position: absolute;
+    top: 14.4px;
+    right: 14.4px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid $card-border;
+    background: rgb(255 255 255 / 6%);
+    color: $text-primary;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
 
     &:hover {
-      opacity: 0.85;
+      background: rgb(255 255 255 / 14%);
     }
 
     &:focus-visible {
       outline: 2px solid $accent;
       outline-offset: 2px;
     }
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-}
-
-// ── Exercises Section ────────────────────────────────────────────
-.exercises {
-  padding: $section-gap 2rem;
-  max-width: $max-content;
-  margin: 0 auto;
-}
-
-.tier-title {
-  font-size: 1.6rem;
-  font-weight: 700;
-  margin: 2.4rem 0 0.3rem;
-  color: $text-primary;
-}
-
-.tier-description {
-  font-size: 1.0625rem;
-  color: $text-secondary;
-  margin: 0 0 1.2rem;
-}
-
-.world-first {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2.4rem;
-
-  &__badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 900;
-    padding: 0.3rem 0.7rem;
-    border-radius: 4px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    animation: glow-pulse 2s ease-in-out infinite;
-    will-change: opacity;
-    flex-shrink: 0;
   }
 
-  .tier-title {
-    margin: 0;
-  }
-}
-
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.exercise-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 0.8rem;
-  margin-bottom: 1.6rem;
-}
-
-.exercise-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  background: $card-bg;
-  border: 1px solid $card-border;
-  border-radius: $radius;
-  padding: 1.1rem;
-  border-left: 3px solid $accent;
-  transition:
-    transform 0.15s ease,
-    border-color 0.15s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    background: $card-bg-hover;
-  }
-
-  &--verified {
-    border-left-color: #22c55e;
-  }
-  &--experimental {
-    border-left-color: #f59e0b;
-  }
-  &--aspiring {
-    border-left-color: cp.$purple-bg-3;
-  }
-  &--beta {
-    border-left-color: cp.$purple-bg-3;
-  }
-  &--coming-soon {
-    border-left-color: cp.$yellow-bg-1;
-    opacity: 0.6;
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-right: 40px;
   }
 
   &__icon {
-    font-size: 1.6rem;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
-  }
-
-  &__body {
-    min-width: 0;
-  }
-
-  &__header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  &__name {
-    font-size: 1.0625rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: $text-primary;
-  }
-
-  &__badge {
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-
-    &--verified {
-      background: rgba(#22c55e, 0.2);
-      color: #16a34a;
-    }
-
-    &--experimental {
-      background: rgba(#f59e0b, 0.2);
-      color: #d97706;
-    }
-
-    &--aspiring {
-      background: rgba(cp.$purple-bg-3, 0.2);
-      color: cp.$purple-bg-5;
-    }
-
-    &--beta {
-      background: rgba(cp.$purple-bg-3, 0.2);
-      color: cp.$purple-bg-5;
-    }
-
-    &--coming-soon {
-      background: rgba(cp.$yellow-bg-1, 0.2);
-      color: cp.$yellow-bg-3;
-    }
-  }
-
-  &__tagline {
-    font-size: 1rem;
-    font-weight: 600;
-    color: $accent;
-    display: block;
-    margin: 0.1rem 0;
-  }
-
-  &__desc {
-    font-size: 1rem;
-    color: $text-secondary;
-    margin: 0.2rem 0 0;
-    line-height: 1.5;
-  }
-}
-
-// ── Algorithm Callout ────────────────────────────────────────────
-.algorithms {
-  padding: 3rem 2rem;
-  background: linear-gradient(135deg, rgba(cp.$blue-bg-1, 0.9), rgba(cp.$blue-bg-2, 0.9));
-  max-width: $max-content;
-  margin: 0 auto;
-
-  &__content {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  &__number {
-    font-size: 5rem;
-    font-weight: 900;
-    color: #fff;
+    font-size: 38.4px;
     line-height: 1;
-    flex-shrink: 0;
-    text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
   }
 
-  &__text {
-    h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: #fff;
-      margin: 0 0 0.4rem;
-    }
-
-    p {
-      font-size: 1.0625rem;
-      color: rgba(255, 255, 255, 0.7);
-      margin: 0;
-      line-height: 1.5;
-    }
-  }
-}
-
-// ── Features Section ─────────────────────────────────────────────
-.features {
-  padding: $section-gap 2rem;
-  max-width: $max-content;
-  margin: 0 auto;
-}
-
-.category-title {
-  font-size: 1.375rem;
-  font-weight: 700;
-  margin: 2rem 0 1rem;
-  color: $text-primary;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 0.8rem;
-  margin-bottom: 1.6rem;
-}
-
-.feature-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  background: $card-bg;
-  border: 1px solid $card-border;
-  border-radius: $radius;
-  padding: 1.2rem;
-  border-left: 3px solid cp.$green-bg-4;
-  transition: transform 0.15s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    background: $card-bg-hover;
+  &__title {
+    margin: 0;
+    font-size: 25.6px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
   }
 
-  &--beta {
-    border-left-color: cp.$purple-bg-3;
-  }
-  &--coming-soon {
-    border-left-color: cp.$yellow-bg-1;
-    opacity: 0.6;
-  }
-
-  &__icon {
-    font-size: 1.6rem;
-    flex-shrink: 0;
-    margin-top: 0.1rem;
+  &__line {
+    margin: 1.6px 0 0;
+    color: $text-secondary;
   }
 
   &__body {
-    min-width: 0;
+    display: grid;
+    gap: 24px;
+    color: $text-secondary;
+
+    &--with-shot {
+      grid-template-columns: 1fr 220px;
+      align-items: start;
+    }
+
+    h4 {
+      margin: 20px 0 6.4px;
+      color: $text-primary;
+      font-size: 12.8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding-left: 19.2px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
   }
 
-  &__header {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
+  &__lead {
+    margin: 0;
+    color: $text-primary;
+    font-size: 16.8px;
   }
 
-  &__name {
-    font-size: 1.0625rem;
-    font-weight: 700;
+  &__mastered {
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgb(61 220 132 / 10%);
     color: $text-primary;
   }
 
-  &__badge {
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0.15rem 0.5rem;
-    border-radius: 3px;
-    text-transform: uppercase;
-
-    &--beta {
-      background: rgba(cp.$purple-bg-3, 0.2);
-      color: cp.$purple-bg-5;
-    }
-
-    &--coming-soon {
-      background: rgba(cp.$yellow-bg-1, 0.2);
-      color: cp.$yellow-bg-3;
-    }
+  &__note {
+    margin: 12px 0 0;
+    font-size: 13.6px;
+    color: $amber;
   }
 
-  &__headline {
-    font-size: 1rem;
-    font-weight: 600;
-    color: cp.$green-bg-4;
+  &__shot {
+    width: 100%;
+    border-radius: 22px;
+    border: 1px solid $card-border;
+    animation: rise 0.45s 0.12s $ease-out both;
+  }
+
+  &__big-shot {
     display: block;
-    margin: 0.1rem 0;
+    height: min(72dvh, 760px);
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 28px;
+    object-fit: contain;
   }
 
-  &__desc {
-    font-size: 1rem;
+  &__caption {
+    margin: 14.4px auto 8px;
+    max-width: 340px;
     color: $text-secondary;
-    margin: 0.2rem 0 0;
-    line-height: 1.5;
   }
-}
 
-// ── About Section ────────────────────────────────────────────────
-.about {
-  padding: $section-gap 2rem;
-  max-width: $max-content;
-  margin: 0 auto;
-
-  &__content {
+  &__nav {
     display: flex;
-    gap: 2.5rem;
     align-items: center;
-    max-width: 800px;
-    margin: 1.6rem auto 0;
-    flex-wrap: wrap;
-  }
+    justify-content: center;
+    gap: 20px;
+    color: $text-muted;
+    font-size: 13.6px;
 
-  &__text {
-    flex: 1;
-    min-width: 280px;
+    button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid $card-border;
+      background: rgb(255 255 255 / 6%);
+      color: $text-primary;
+      font-size: 22.4px;
+      line-height: 1;
+      cursor: pointer;
 
-    p {
-      font-size: 1.0625rem;
-      color: $text-secondary;
-      margin: 0 0 1rem;
-      line-height: 1.7;
+      &:hover {
+        background: rgb(255 255 255 / 14%);
+      }
 
-      strong {
-        color: $text-primary;
+      &:focus-visible {
+        outline: 2px solid $accent;
       }
     }
   }
-
-  &__image {
-    width: 220px;
-    height: 220px;
-    object-fit: cover;
-    border-radius: $radius-lg;
-    box-shadow: $card-shadow;
-    flex-shrink: 0;
-    border: 1px solid $card-border;
-  }
 }
 
-// ── CTA Section ──────────────────────────────────────────────────
-.cta {
-  background: linear-gradient(160deg, rgba(cp.$blue-bg-1, 0.85) 0%, rgba(#0a0a1a, 0.85) 100%);
-  text-align: center;
-  padding: 4rem 2rem;
-  max-width: $max-content;
-  margin: 0 auto;
-  position: relative;
+// Stagger detail content in after the panel grows.
+.detail__body > div > * {
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{60 + $i * 35}ms;
+    }
+  }
 
-  &__title {
-    font-size: 1.8rem;
-    font-weight: 800;
+  animation: rise 0.35s $ease-out both;
+}
+
+.examples {
+  list-style: none;
+  padding: 0 !important;
+
+  &__item {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    gap: 9.6px;
+    padding: 8.8px 12.8px;
+    margin: 6.4px 0 !important;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 4%);
+  }
+
+  &__ask {
     color: $text-primary;
-    margin: 0 0 0.6rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.3;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
-  &__subtitle {
-    font-size: 1.0625rem;
-    color: $text-muted;
-    margin: 0 0 2rem;
-  }
-
-  &__button {
-    display: inline-block;
-    background: linear-gradient(135deg, $accent 0%, cp.$blue-bg-3 100%);
-    color: #fff;
-    padding: 1rem 2.6rem;
-    border-radius: 50px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-    box-shadow: 0 4px 20px rgba(cp.$blue-bg-4, 0.3);
-
-    &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(cp.$blue-bg-4, 0.45);
-    }
+  &__arrow {
+    color: $accent;
   }
 }
 
-.cta-privacy {
-  max-width: $max-content;
-  margin: 0 auto;
-  padding: 1rem 2rem 0;
-  text-align: center;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 
-  &__link {
-    display: inline-block;
-    color: $text-secondary;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-
-    &:hover {
-      color: $text-primary;
-    }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
 // ── Responsive ───────────────────────────────────────────────────
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  .card-grid--drills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-grid--features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
   .hero {
     flex-direction: column;
     text-align: center;
-    padding: 3rem 1.5rem 2rem;
-    gap: 2rem;
+    padding: 8px 20px 0;
+    gap: 32px;
 
     &__title {
-      font-size: 2.6rem;
+      font-size: 40px;
     }
-    &__tagline {
-      font-size: 1.3rem;
+
+    &__promise {
+      font-size: 19.2px;
     }
-    &__phone-img {
-      width: 200px;
+
+    &__phone img {
+      width: 220px;
     }
+  }
+
+  .block {
+    padding-top: 56px;
   }
 
   .section-title {
-    font-size: 1.8rem;
+    font-size: 27.2px;
   }
 
-  .value__cards {
+  .card-grid--features {
     grid-template-columns: 1fr;
   }
 
-  .stats-bar {
-    gap: 1rem;
-    padding: 1.2rem 0.5rem;
+  .card {
+    padding: 16px;
   }
 
-  .algorithms__content {
+  .about {
     flex-direction: column;
     text-align: center;
   }
 
-  .algorithms__number {
-    font-size: 3.5rem;
+  // Bottom sheet on phones.
+  .detail {
+    align-items: flex-end;
+    padding: 0;
+
+    &__panel {
+      width: 100%;
+      max-height: 88dvh;
+      padding: 24px 20px 32px;
+      border-radius: $radius-lg $radius-lg 0 0;
+
+      &--shot {
+        padding: 56px 16px 24px;
+      }
+    }
+
+    &__body--with-shot {
+      grid-template-columns: 1fr;
+    }
+
+    &__shot {
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    &__big-shot {
+      height: min(64dvh, 640px);
+    }
   }
 
-  .about__content {
-    flex-direction: column;
-    text-align: center;
+  .examples__item {
+    grid-template-columns: 1fr;
+    gap: 2.4px;
   }
 
-  .about__image {
-    margin: 0 auto;
+  .examples__arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .shot-button,
+  .hero__cta,
+  .card__more {
+    transition: none;
   }
 
-  .showcase__thumb {
-    width: 56px;
-    height: 56px;
-  }
-
-  .cta__title {
-    font-size: 1.4rem;
+  .detail__body > div > *,
+  .detail__shot {
+    animation: none;
   }
 }

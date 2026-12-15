@@ -1,708 +1,332 @@
 /**
- * saxjaxTuner Feature & Exercise Catalog
+ * saxjax tuner — what the website shows.
  *
- * Set `status: 'hidden'` to hide a feature or exercise on the website
- * until it is tested and available in the app.
- *
- * App 3.13 ships exactly 8 drills: HUNT, SNIPE, DRIFT, SWELL, BRIDGE, BLEND, SPRINT, WAVE.
- * Everything else is `hidden`.
+ * Only list what is in the current App Store version (3.13), plus features
+ * explicitly marked `comingSoon` (merged in the app, not yet released).
+ * Drill texts follow the app's own pedagogy catalog
+ * (saxjaxTuner: ExercisePedagogyCatalog+CoreContent.swift).
+ * Never use the word "chord" for BLEND. Never show a price (the App Store controls it).
  */
 
-// ── Exercise Status ──────────────────────────────────────────────
+export type DrillStatus = 'verified' | 'experimental'
 
-export type ExerciseStatus = 'verified' | 'experimental' | 'aspiring' | 'coming-soon' | 'hidden'
-
-export interface Exercise {
-  id: string
-  name: string
-  tagline: string
-  description: string
-  tier: 'core' | 'advanced' | 'game-theory'
-  status: ExerciseStatus
-  icon: string // emoji
+export interface Shot {
+  src: string
+  alt: string
+  caption: string
 }
 
-// ── Feature Status ───────────────────────────────────────────────
+export interface Drill {
+  id: string
+  name: string
+  icon: string
+  /** One line shown on the card. */
+  oneLiner: string
+  status: DrillStatus
+  /** Shown only in the detail panel. */
+  builds: string
+  steps: string[]
+  listenFor: string[]
+  mastered: string
+  shot?: Shot
+}
 
-export type FeatureStatus = 'released' | 'beta' | 'coming-soon' | 'hidden'
+export interface Example {
+  ask: string
+  result: string
+}
 
 export interface Feature {
   id: string
   name: string
-  headline: string
-  description: string
-  category: 'intelligence' | 'tuning' | 'audio' | 'practice' | 'analytics' | 'cloud'
-  status: FeatureStatus
   icon: string
+  oneLiner: string
+  /** Shown only in the detail panel. */
+  details: string[]
+  examples?: Example[]
+  comingSoon?: boolean
+  shot?: Shot
 }
 
-// ── Exercises ────────────────────────────────────────────────────
+const IMG = 'assets/images/app-313'
 
-export const EXERCISES: Exercise[] = [
-  // ── Core (8 drills in app 3.13; others hidden) ─────────────────
-  {
-    id: 'swell',
-    name: 'SWELL',
-    tagline: 'Pitch through dynamics',
-    description: 'Stay in tune through pp–ff–pp. Most players go flat soft and sharp loud — SWELL catches it.',
-    tier: 'core',
-    status: 'experimental',
-    icon: '🎚️',
+export const SHOTS = {
+  tuner: {
+    src: `${IMG}/tuner.jpg`,
+    alt: 'Tuner screen with twelve note lanes showing live pitch traces',
+    caption: 'See every note you play: live pitch lanes, big enough to read from the stand.',
   },
+  drills: {
+    src: `${IMG}/drills.jpg`,
+    alt: 'Drill overview with HUNT, SNIPE, DRIFT, SWELL, BRIDGE, BLEND, SPRINT and WAVE',
+    caption: '8 drills that listen to you.',
+  },
+  blend: {
+    src: `${IMG}/blend.jpg`,
+    alt: 'BLEND drill asking for the major 6th above a drone, with an in-tune meter',
+    caption: 'BLEND: find the pure interval against a drone.',
+  },
+  quickTune: {
+    src: `${IMG}/quick-tune.jpg`,
+    alt: 'Quick Tune with a large note name, a needle, and drone controls for just or equal tuning',
+    caption: 'Quick Tune with a drone: hear the interval lock in, just or equal.',
+  },
+  stats: {
+    src: `${IMG}/stats.jpg`,
+    alt: 'Analytics with streak, practice time, weekly chart and accuracy trend',
+    caption: 'Streaks, practice time and accuracy trends.',
+  },
+  coach: {
+    src: `${IMG}/coach.jpg`,
+    alt: 'Practice coach pointing out a note that tends to be flat',
+    caption: 'Your practice coach finds your sharp and flat notes.',
+  },
+} satisfies Record<string, Shot>
+
+export const GALLERY: Shot[] = [SHOTS.tuner, SHOTS.drills, SHOTS.blend, SHOTS.quickTune, SHOTS.stats, SHOTS.coach]
+
+// ── Drills: exactly the 8 in app 3.13, in app order ───────────────
+
+export const DRILLS: Drill[] = [
   {
-    id: 'blend',
-    name: 'BLEND',
-    tagline: 'Intervals against a drone',
-    description: 'Tune intervals against a just-intonation drone and hear the beats disappear.',
-    tier: 'core',
-    status: 'experimental',
-    icon: '🎼',
+    id: 'hunt',
+    name: 'HUNT',
+    icon: '🔍',
+    oneLiner: 'Find the pitch by ear.',
+    status: 'verified',
+    builds:
+      'Ear-led pitch recognition. The app plays a mystery tone with all note names hidden. You find it and match it on your instrument.',
+    steps: [
+      'A random target tone plays. All note labels are hidden.',
+      'Play the note you think matches.',
+      'The lane shows whether you found it.',
+      'Find all targets (4–12, adapted to your level) in as few attempts as possible.',
+    ],
+    listenFor: [
+      'The pitch centre of the tone before you play.',
+      'How close your first attempt is.',
+      'How far you miss: a semitone, or more?',
+    ],
+    mastered: 'Your first attempt matches the mystery tone every time.',
   },
   {
     id: 'snipe',
     name: 'SNIPE',
-    tagline: 'Lock the first attack',
-    description: 'Hit the note in tune from the very first attack. Scores the first 150 ms of every note.',
-    tier: 'core',
-    status: 'experimental',
     icon: '🎯',
-  },
-  {
-    id: 'mirror',
-    name: 'MIRROR',
-    tagline: 'Match ghost curves',
-    description: 'Replay a previous intonation curve and try to match it exactly.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '🪞',
-  },
-  {
-    id: 'dojo',
-    name: 'DOJO',
-    tagline: 'Heal weak notes',
-    description: 'AI identifies your weakest notes and builds a targeted training zone.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '🥋',
-  },
-  {
-    id: 'pulse',
-    name: 'PULSE',
-    tagline: 'Beat-synced pitch',
-    description: 'Control your intonation in rhythm — pitch accuracy meets timing.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '💓',
-  },
-  {
-    id: 'hunt',
-    name: 'HUNT',
-    tagline: 'Find the note blind',
-    description:
-      'The app plays a mystery tone — you hear it, find it on your instrument, and hold it in tune to confirm. No note names, no visual hints. Scores your approach, hold quality, and search speed. Adapts difficulty from 4 to 12 targets and prioritises your historically weakest notes.',
-    tier: 'core',
-    status: 'verified',
-    icon: '🔍',
+    oneLiner: 'Hit the note in tune from the first attack.',
+    status: 'experimental',
+    builds: 'Clean entrances: each note starts in tune instead of scooping or falling into the pitch.',
+    steps: [
+      'Pick a target note (it defaults to your weakest). Tap Hear it for a reference.',
+      'Play a short, separate entrance of about half a second, then stop.',
+      'Repeat for 8 entrances. Only the first ~150 ms of each one is scored.',
+      'Each entrance gets a verdict: clean, scooped, fell in, or landed sharp/flat.',
+    ],
+    listenFor: [
+      'Whether the very first instant of sound is centred.',
+      'Correcting after the note has started, instead of hearing it first.',
+      'Consistency across repeated entrances.',
+    ],
+    mastered: 'Every entrance lands dead-centre, with no scoop, even when exposed.',
   },
   {
     id: 'drift',
     name: 'DRIFT',
-    tagline: 'Sustain stability',
-    description: 'Hold long tones centred without wandering.',
-    tier: 'core',
-    status: 'experimental',
     icon: '🌊',
-  },
-  {
-    id: 'forge',
-    name: 'FORGE',
-    tagline: 'Center under pressure',
-    description: 'Stay in tune while the heat rises — the longer you hold, the hotter it gets.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '🔥',
-  },
-  {
-    id: 'sprint',
-    name: 'SPRINT',
-    tagline: 'Fast reset',
-    description: 'Reset quickly after a wrong note and get straight back in tune.',
-    tier: 'core',
+    oneLiner: 'Hold long tones steady.',
     status: 'experimental',
-    icon: '⚡',
+    builds: 'Steady long tones: one note at one dynamic without sagging flat or creeping sharp.',
+    steps: [
+      'Choose a hold length: 8, 12 or 16 seconds.',
+      'After the countdown, hold any note at a steady dynamic until the bar runs out.',
+      'The attack is ignored; the rest is scored for drift, spread and centre.',
+      'Do 3 holds. The round tells you your drift tendency.',
+    ],
+    listenFor: [
+      'Pitch sagging as the air runs out.',
+      'Pitch creeping sharp as the embouchure tightens.',
+      'Small wobbles from uneven air.',
+    ],
+    mastered: 'The end of a long tone is exactly where the start was.',
   },
   {
-    id: 'echo',
-    name: 'ECHO',
-    tagline: 'Beat your history',
-    description: 'A/B comparison against your own past performance.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '📡',
-  },
-  {
-    id: 'prism',
-    name: 'PRISM',
-    tagline: 'Balance all notes',
-    description: 'Even out your deviation across the full chromatic spectrum.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '🔮',
-  },
-  {
-    id: 'wave',
-    name: 'WAVE',
-    tagline: 'Vibrato control',
-    description: 'Master vibrato depth and speed with real-time visual feedback.',
-    tier: 'core',
+    id: 'swell',
+    name: 'SWELL',
+    icon: '🎚️',
+    oneLiner: 'Stay in tune through pp–ff–pp.',
     status: 'experimental',
-    icon: '〰️',
-  },
-  {
-    id: 'stack',
-    name: 'STACK',
-    tagline: 'Multi-lane consistency',
-    description: 'Build consistency across multiple note lanes simultaneously.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '📊',
-  },
-  {
-    id: 'scan',
-    name: 'SCAN',
-    tagline: 'Session inspection',
-    description: 'Diagnostic awareness — inspect your whole session for patterns.',
-    tier: 'core',
-    status: 'hidden',
-    icon: '🔬',
-  },
-
-  // ── Advanced (hidden) ──────────────────────────────────────────────
-  {
-    id: 'gravity',
-    name: 'GRAVITY',
-    tagline: 'Fight the pull',
-    description: 'Resist pitch gravity while notes try to pull you off center.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🌑',
-  },
-  {
-    id: 'telescope',
-    name: 'TELESCOPE',
-    tagline: 'Zoom into detail',
-    description: 'Progressive zoom into finer and finer cent accuracy.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🔭',
-  },
-  {
-    id: 'constellation',
-    name: 'CONSTELLATION',
-    tagline: 'Connect the pitches',
-    description: 'Navigate a star map of notes — connect them in tune.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '✨',
-  },
-  {
-    id: 'tide',
-    name: 'TIDE',
-    tagline: 'Rise and fall',
-    description: 'Control crescendo/diminuendo while maintaining perfect pitch.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🌙',
-  },
-  {
-    id: 'bloom',
-    name: 'BLOOM',
-    tagline: 'Grow your tone',
-    description: 'Expand from a single note into rich, stable resonance.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🌸',
-  },
-  {
-    id: 'altitude',
-    name: 'ALTITUDE',
-    tagline: 'Climb the registers',
-    description: 'Maintain intonation accuracy as you move through registers.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🏔️',
-  },
-  {
-    id: 'weave',
-    name: 'WEAVE',
-    tagline: 'Interleave patterns',
-    description: 'Weave between notes in complex melodic patterns.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🧵',
-  },
-  {
-    id: 'volcano',
-    name: 'VOLCANO',
-    tagline: 'Explosive control',
-    description: 'Master dramatic dynamic shifts without losing pitch center.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🌋',
-  },
-  {
-    id: 'compass',
-    name: 'COMPASS',
-    tagline: 'Find true north',
-    description: 'Navigate interval relationships with directional precision.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🧭',
-  },
-  {
-    id: 'fossil',
-    name: 'FOSSIL',
-    tagline: 'Uncover patterns',
-    description: 'Dig into your practice history to find buried habit patterns.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🦴',
-  },
-  {
-    id: 'terrain',
-    name: 'TERRAIN',
-    tagline: 'Navigate landscapes',
-    description: 'Traverse varying musical terrain with consistent intonation.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🏜️',
-  },
-  {
-    id: 'ribbon',
-    name: 'RIBBON',
-    tagline: 'Smooth transitions',
-    description: 'Create silky-smooth legato connections between notes.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🎀',
-  },
-  {
-    id: 'fog',
-    name: 'FOG',
-    tagline: 'Play through uncertainty',
-    description: 'Maintain accuracy when visual feedback fades away.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🌫️',
-  },
-  {
-    id: 'spectrum',
-    name: 'SPECTRUM',
-    tagline: 'Full range mastery',
-    description: 'Achieve consistent quality across your entire range.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🌈',
+    builds: 'Shows how your pitch moves when your volume moves: one note from pianissimo to fortissimo and back.',
+    steps: [
+      'Pick a note and tune it.',
+      'After the 3-2-1, grow from pp to ff by the middle of the hairpin.',
+      'Fade back to pp by the end. The trace gets thicker as you get louder.',
+      'The verdict tells you whether loud goes sharp or flat, and by how many cents.',
+    ],
+    listenFor: [
+      'Pitch rising as you push air at forte.',
+      'Pitch sagging or pinching at pianissimo.',
+      'Tone colour staying centred through the swell.',
+    ],
+    mastered: 'A swell changes only the volume: a flat line that only changes thickness.',
   },
   {
     id: 'bridge',
     name: 'BRIDGE',
-    tagline: 'Land intervals in tune',
-    description: 'Move between two notes and land the second one in tune, every time.',
-    tier: 'core',
-    status: 'experimental',
     icon: '🌉',
+    oneLiner: 'Land intervals in tune.',
+    status: 'experimental',
+    builds: 'Clean interval handoffs: alternate between your two problem notes and land each one in tune.',
+    steps: [
+      'Your biggest problem interval is shown as two note lanes side by side.',
+      'Play the two notes alternately, in tune.',
+      'Each clean hold adds a cable to the bridge.',
+      'Build 8 cables with fewer than 3 cracks to succeed.',
+    ],
+    listenFor: [
+      'Each note landing in tune right after the switch.',
+      'Any pitch gap between the two notes.',
+      'The interval sounding connected, not like two separate events.',
+    ],
+    mastered: '8 clean cables: a crack-free bridge.',
   },
   {
-    id: 'orbit',
-    name: 'ORBIT',
-    tagline: 'Circular patterns',
-    description: 'Maintain pitch while cycling through circular note sequences.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🪐',
+    id: 'blend',
+    name: 'BLEND',
+    icon: '🎼',
+    oneLiner: 'Tune intervals against a just-intonation drone.',
+    status: 'experimental',
+    builds:
+      'Pure intervals: play against a drone and place each note where it rings pure, not where an equal-tempered tuner says.',
+    steps: [
+      'Choose a root. The drone plays it.',
+      'You are asked for an interval above it, such as a major 3rd or 6th.',
+      'Adjust until the beats disappear. The meter is centred on pure and marks where equal temperament sits.',
+      'Hold it pure to fill the ring. Your score is where your ear landed first.',
+    ],
+    listenFor: [
+      'Beats against the drone: slower beats mean closer to pure.',
+      'Major 3rds that sound bright and restless need to come down.',
+      'Minor 3rds that sound dark need to come up.',
+    ],
+    mastered: 'Every interval lands pure on the first try.',
+    shot: SHOTS.blend,
   },
   {
-    id: 'shadow',
-    name: 'SHADOW',
-    tagline: 'Follow the ghost',
-    description: 'Shadow a reference performance and match every nuance.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '👤',
+    id: 'sprint',
+    name: 'SPRINT',
+    icon: '⚡',
+    oneLiner: 'Reset fast after a wrong note.',
+    status: 'experimental',
+    builds: 'Fast pitch reset between different target notes, under time pressure.',
+    steps: [
+      'Tap Start: five targets from your problem notes appear one at a time.',
+      'Each target has a 5-second bar that drains in real time.',
+      'Get in tune before the bar empties to score the round.',
+      'The next target appears automatically. Aim for all 5.',
+    ],
+    listenFor: [
+      'How quickly you centre on each new note.',
+      'Overshooting or undershooting the first instant.',
+      'Accuracy under time pressure versus untimed playing.',
+    ],
+    mastered: 'All 5 targets hit with time to spare.',
   },
   {
-    id: 'cipher',
-    name: 'CIPHER',
-    tagline: 'Decode the pattern',
-    description: 'Figure out the hidden pitch pattern and reproduce it.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🔐',
-  },
-  {
-    id: 'chrono',
-    name: 'CHRONO',
-    tagline: 'Race against time',
-    description: 'Achieve target accuracy before the clock runs out.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '⏱️',
-  },
-  {
-    id: 'nexus',
-    name: 'NEXUS',
-    tagline: 'Connect everything',
-    description: 'Link multiple skills together in compound challenges.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🔗',
-  },
-  {
-    id: 'beacon',
-    name: 'BEACON',
-    tagline: 'Guide yourself home',
-    description: 'Return to center pitch from increasingly wild deviations.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🗼',
-  },
-  {
-    id: 'glide',
-    name: 'GLIDE',
-    tagline: 'Smooth portamento',
-    description: 'Control pitch glides with precision between target notes.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🪂',
-  },
-  {
-    id: 'mosaic',
-    name: 'MOSAIC',
-    tagline: 'Build the picture',
-    description: 'Piece together a complete intonation picture from fragments.',
-    tier: 'advanced',
-    status: 'hidden',
-    icon: '🧩',
-  },
-
-  // ── Game Theory (hidden) ────────────────────────────────────────────
-  {
-    id: 'duel',
-    name: 'DUEL',
-    tagline: 'Beat your best',
-    description: 'Zero-sum competition against your personal best — dominant strategy training.',
-    tier: 'game-theory',
-    status: 'hidden',
-    icon: '⚔️',
-  },
-  {
-    id: 'auction',
-    name: 'AUCTION',
-    tagline: 'Bid on improvement',
-    description: 'Allocate practice tokens to notes by priority — mechanism design for practice time.',
-    tier: 'game-theory',
-    status: 'hidden',
-    icon: '💰',
-  },
-  {
-    id: 'alliance',
-    name: 'ALLIANCE',
-    tagline: 'Coalition training',
-    description: 'Group registers into cooperative alliances — improve them together.',
-    tier: 'game-theory',
-    status: 'hidden',
-    icon: '🤝',
-  },
-  {
-    id: 'rival',
-    name: 'RIVAL',
-    tagline: 'AI competition',
-    description: 'Compete against an AI opponent calibrated to your skill level.',
-    tier: 'game-theory',
-    status: 'hidden',
-    icon: '🤖',
-  },
-  {
-    id: 'budget',
-    name: 'BUDGET',
-    tagline: 'Optimal allocation',
-    description: 'Find the Pareto-optimal balance for distributing practice time.',
-    tier: 'game-theory',
-    status: 'hidden',
-    icon: '📈',
-  },
-  {
-    id: 'treaty',
-    name: 'TREATY',
-    tagline: 'Negotiate balance',
-    description: 'Nash bargaining for register balance — find the equilibrium.',
-    tier: 'game-theory',
-    status: 'hidden',
-    icon: '📜',
+    id: 'wave',
+    name: 'WAVE',
+    icon: '〰️',
+    oneLiner: 'Even, centred vibrato.',
+    status: 'experimental',
+    builds: 'Vibrato control: match a target vibrato curve in both depth and speed.',
+    steps: [
+      'A target wave is drawn across the lane.',
+      'Set the target depth and speed with the sliders.',
+      'Shape your vibrato to match the curve in cents and in Hz.',
+      'Reach 80%+ on the wave-match score to succeed.',
+    ],
+    listenFor: [
+      'Depth: too wide or too narrow?',
+      'Speed: too fast or too slow?',
+      'Evenness: are some cycles bigger than others?',
+    ],
+    mastered: 'Smooth vibrato that follows the target wave exactly.',
   },
 ]
 
-// ── Features ─────────────────────────────────────────────────────
+// ── Features ──────────────────────────────────────────────────────
 
 export const FEATURES: Feature[] = [
-  // Intelligence
-  {
-    id: 'skill-detection',
-    name: 'Skill Level Detection',
-    headline: 'Knows where you are',
-    description:
-      'Automatically classifies your level from Beginner to Advanced based on deviation, variance, range, and consistency.',
-    category: 'intelligence',
-    status: 'released',
-    icon: '🧠',
-  },
-  {
-    id: 'focus-areas',
-    name: 'Focus Area Analysis',
-    headline: 'Finds your problems',
-    description:
-      'Identifies per-note issues, contextual patterns (note X after Y), and register-specific weaknesses — ranked by severity.',
-    category: 'intelligence',
-    status: 'released',
-    icon: '🔎',
-  },
-  {
-    id: 'equipment-diagnostics',
-    name: 'Equipment Diagnostics',
-    headline: 'Detects gear problems',
-    description:
-      'Identifies reed health issues, embouchure fatigue, and mechanical problems from pitch patterns alone.',
-    category: 'intelligence',
-    status: 'released',
-    icon: '🔧',
-  },
-  {
-    id: 'practice-recommendations',
-    name: 'Practice Recommendations',
-    headline: 'Tells you what to practice',
-    description:
-      'Auto-generated exercise suggestions adapted to your skill level: long tones, intervals, register development.',
-    category: 'intelligence',
-    status: 'released',
-    icon: '📋',
-  },
-  {
-    id: 'coach-chat',
-    name: 'Interactive Coach',
-    headline: 'Real-time coaching',
-    description:
-      'Live in-exercise chat engine that samples your playing every 3 seconds and gives adaptive coaching feedback.',
-    category: 'intelligence',
-    status: 'released',
-    icon: '💬',
-  },
-  {
-    id: 'startup-coach',
-    name: 'Startup Tuning Coach',
-    headline: 'Pre-practice warmup check',
-    description: '10-second readiness evaluation when you open the app — are you warmed up and ready?',
-    category: 'intelligence',
-    status: 'released',
-    icon: '🌅',
-  },
-  {
-    id: 'instrument-knowledge',
-    name: 'Instrument Knowledge Base',
-    headline: '10 wind instrument profiles',
-    description:
-      'Evidence-based intonation profiles with per-note tendencies, register characteristics, and correction hints.',
-    category: 'intelligence',
-    status: 'released',
-    icon: '🎷',
-  },
-  {
-    id: 'concept-explainer',
-    name: 'Progressive Concept Explainer',
-    headline: 'Theory when you need it',
-    description: "Drip-feeds music theory concepts as they become relevant — tracks what you've already learned.",
-    category: 'intelligence',
-    status: 'released',
-    icon: '📚',
-  },
-
-  // Tuning
-  {
-    id: 'multi-algorithm',
-    name: '5 Pitch Detection Algorithms',
-    headline: 'Professional-grade accuracy',
-    description: 'HPS, YIN FFT, FFT Direct Peak, AudioKit, and Adaptive — choose the best for your instrument.',
-    category: 'tuning',
-    status: 'released',
-    icon: '🎯',
-  },
-  {
-    id: 'deep-bass',
-    name: 'Deep Bass Detection',
-    headline: 'Low register accuracy',
-    description: 'Specialized low-register pitch correction with octave-jump prevention for bass instruments.',
-    category: 'tuning',
-    status: 'released',
-    icon: '🎵',
-  },
-  {
-    id: 'calibration',
-    name: 'Algorithm Calibration',
-    headline: 'Fine-tune your detector',
-    description: 'Per-algorithm frequency correction factors with auto-calibration from test tones.',
-    category: 'tuning',
-    status: 'released',
-    icon: '⚙️',
-  },
-  {
-    id: 'ambitus',
-    name: 'Instrument Range Setup',
-    headline: 'Your range, your rules',
-    description:
-      'Auto-detect or manually set your instrument range with visual piano strip. Exercises adapt automatically.',
-    category: 'tuning',
-    status: 'released',
-    icon: '🎹',
-  },
-
   {
     id: 'quick-tune',
     name: 'Quick Tune',
-    headline: 'Tune up in seconds',
-    description: 'A fast tuning view with a just-intonation drone to tune against.',
-    category: 'tuning',
-    status: 'released',
     icon: '⚡',
+    oneLiner: 'Tune up fast, with a just-intonation drone.',
+    details: [
+      'A big, clear tuning view for the seconds before rehearsal.',
+      'Turn on the drone and hear the interval lock in. Switch between just and equal.',
+      'Tip: use headphones so the mic hears you, not the drone.',
+    ],
+    shot: SHOTS.quickTune,
   },
   {
-    id: 'temperament-drills',
-    name: 'Temperament-aware drills',
-    headline: 'Drills that know your horn',
-    description: 'Every drill follows your instrument range and your chosen temperament.',
-    category: 'tuning',
-    status: 'released',
-    icon: '🎚️',
+    id: 'range-temperament',
+    name: 'Your range & temperament',
+    icon: '🎹',
+    oneLiner: 'Every drill follows your instrument.',
+    details: [
+      'Set your instrument range once. Drills only ask for notes you can play.',
+      'Choose your temperament and the drills follow it.',
+    ],
+    shot: SHOTS.drills,
   },
-
-  // Audio
   {
-    id: 'click-free-audio',
-    name: 'Click-free audio & stable mic switching',
-    headline: 'AirPods and Bluetooth just work',
-    description: 'Clean, click-free reference tones and stable switching between AirPods, Bluetooth and built-in mics.',
-    category: 'audio',
-    status: 'released',
+    id: 'display',
+    name: 'Readable from the stand',
+    icon: '👀',
+    oneLiner: 'A larger display with live pitch lanes.',
+    details: [
+      'Twelve note lanes show every note you play as a live pitch trace.',
+      'Big enough to read from the music stand while you play.',
+    ],
+    shot: SHOTS.tuner,
+  },
+  {
+    id: 'audio',
+    name: 'Click-free audio',
     icon: '🎧',
+    oneLiner: 'Clean tones, stable AirPods/Bluetooth switching.',
+    details: [
+      'Reference tones and drones start and stop without clicks.',
+      'Switching between AirPods, Bluetooth and the built-in mic stays stable.',
+    ],
   },
   {
-    id: 'daw-mixer',
-    name: 'DAW-Style Mixer',
-    headline: 'Pro audio controls',
-    description: 'Floating input/output channel strips with faders, meters, and mute buttons — in a tuner app.',
-    category: 'audio',
-    status: 'released',
-    icon: '🎛️',
-  },
-  {
-    id: 'recording',
-    name: 'Session Recording',
-    headline: 'Capture everything',
-    description: 'Records your practice audio with synchronized pitch data for later review and playback.',
-    category: 'audio',
-    status: 'released',
-    icon: '🔴',
-  },
-  {
-    id: 'dual-playback',
-    name: 'Dual Playback Mode',
-    headline: 'Hear the difference',
-    description: 'Play back your original recording or a pitch-corrected version side by side.',
-    category: 'audio',
-    status: 'released',
-    icon: '🔊',
-  },
-  {
-    id: 'device-profiles',
-    name: 'Per-Device Mic Profiles',
-    headline: 'Smart mic adaptation',
-    description: 'Remembers gain, sensitivity, and boost settings for each microphone or audio device you use.',
-    category: 'audio',
-    status: 'released',
-    icon: '🎙️',
-  },
-
-  // Analytics
-  {
-    id: 'session-analytics',
-    name: 'Session Analytics',
-    headline: 'Deep practice data',
-    description: 'Duration, in-tune %, deviation stats, note distribution, detected range — per session.',
-    category: 'analytics',
-    status: 'released',
-    icon: '📊',
-  },
-  {
-    id: 'trend-analysis',
-    name: 'Cross-Session Trends',
-    headline: 'Track real progress',
-    description: "See if you're improving, stable, or declining — per instrument, per piece, over weeks and months.",
-    category: 'analytics',
-    status: 'released',
+    id: 'stats',
+    name: 'Practice stats & coach',
     icon: '📈',
+    oneLiner: 'See your intonation improve.',
+    details: [
+      'Streaks, practice time and accuracy trends by week, month and year.',
+      'The practice coach points out your sharp and flat notes and suggests what to practise next.',
+    ],
+    shot: SHOTS.stats,
   },
   {
-    id: 'journey-meter',
-    name: 'Journey Meter',
-    headline: 'Lifetime progression',
-    description: '11 levels from Curious Beginner to Virtuoso — track your 10,000-hour journey and beyond.',
-    category: 'analytics',
-    status: 'released',
-    icon: '🏆',
-  },
-  {
-    id: 'practice-streaks',
-    name: 'Practice Streaks',
-    headline: 'Build the habit',
-    description: 'Track consecutive practice days and maintain your streak.',
-    category: 'analytics',
-    status: 'released',
-    icon: '🔥',
-  },
-
-  // Cloud
-  {
-    id: 'icloud-sync',
-    name: 'iCloud Sync',
-    headline: 'Practice anywhere',
-    description: 'Settings, instrument profiles, and recordings sync across all your Apple devices.',
-    category: 'cloud',
-    status: 'released',
-    icon: '☁️',
+    id: 'ask-settings',
+    name: 'Ask Settings',
+    icon: '✨',
+    oneLiner: 'Change settings by saying what you want.',
+    comingSoon: true,
+    details: [
+      'Type what you want in plain language, in English or Danish, at the top of Settings (swipe in from the left edge).',
+      'Runs on-device with Apple Intelligence: private, works offline. Needs a device that supports Apple Intelligence.',
+      'It takes you to the right setting or proposes the change. You tap Apply, and you can Undo. Nothing changes without your OK.',
+      'Knows instrument transpositions and ranges, e.g. alto flute in G, sopranino in Eb.',
+    ],
+    examples: [
+      { ask: 'calmer needle', result: 'Proposes more smoothing. Apply or skip.' },
+      { ask: 'drone in Eb, just intonation', result: 'Drone on Eb, temperament set to just.' },
+      { ask: 'Bb clarinet at 442', result: 'Instrument Bb, A4 = 442 Hz.' },
+    ],
   },
 ]
-
-// ── Helpers ──────────────────────────────────────────────────────
-
-/** Display order of the drills shipped in app 3.13. */
-const DRILL_ORDER = ['hunt', 'snipe', 'drift', 'swell', 'bridge', 'blend', 'sprint', 'wave']
-
-const drillRank = (e: Exercise): number => {
-  const i = DRILL_ORDER.indexOf(e.id)
-  return i === -1 ? DRILL_ORDER.length : i
-}
-
-export function visibleExercises(): Exercise[] {
-  return EXERCISES.filter((e) => e.status !== 'hidden').sort((a, b) => drillRank(a) - drillRank(b))
-}
-
-export function visibleFeatures(): Feature[] {
-  return FEATURES.filter((f) => f.status !== 'hidden')
-}
-
-export function exercisesByTier(tier: Exercise['tier']): Exercise[] {
-  return visibleExercises().filter((e) => e.tier === tier)
-}
-
-export function featuresByCategory(category: Feature['category']): Feature[] {
-  return visibleFeatures().filter((f) => f.category === category)
-}
