@@ -262,7 +262,7 @@ export const FEATURES: Feature[] = [
     id: 'quick-tune',
     name: 'Quick Tune',
     icon: '⚡',
-    oneLiner: 'Tune up fast, with a just-intonation drone.',
+    oneLiner: 'Tune up in seconds. Lock in with a drone.',
     details: [
       'A big, clear tuning view for the seconds before rehearsal.',
       'Turn on the drone and hear the interval lock in. Switch between just and equal.',
@@ -272,12 +272,12 @@ export const FEATURES: Feature[] = [
   },
   {
     id: 'range-temperament',
-    name: 'Your range & temperament',
-    icon: '🎹',
-    oneLiner: 'Every drill follows your instrument.',
+    name: 'Play. Score. Repeat.',
+    icon: '🎮',
+    oneLiner: 'Drills that listen, give you points, and keep you playing.',
     details: [
-      'Set your instrument range once. Drills only ask for notes you can play.',
-      'Choose your temperament and the drills follow it.',
+      'Every drill listens to you play and scores you right away. Short rounds, real points, more time with your instrument.',
+      'Drills follow your instrument range and your chosen temperament.',
     ],
     shot: SHOTS.drills,
   },
@@ -285,7 +285,7 @@ export const FEATURES: Feature[] = [
     id: 'pitch',
     name: 'Pitch you can trust',
     icon: '🎯',
-    oneLiner: 'A rebuilt pitch detector: steadier and more precise.',
+    oneLiner: 'Steadier needle. Lets go the instant you stop.',
     newIn: '3.14',
     details: [
       'YIN is now the default detector, rebuilt from the ground up for steadier, more precise readings.',
@@ -312,7 +312,7 @@ export const FEATURES: Feature[] = [
     id: 'stats',
     name: 'Practice stats & coach',
     icon: '📈',
-    oneLiner: 'See your intonation improve.',
+    oneLiner: "Proof you're getting better.",
     details: [
       'Streaks, practice time and accuracy trends by week, month and year.',
       'The practice coach points out your sharp and flat notes and suggests what to practise next.',
@@ -323,7 +323,7 @@ export const FEATURES: Feature[] = [
     id: 'ask-settings',
     name: 'Ask Settings',
     icon: '✨',
-    oneLiner: 'Change settings by saying what you want.',
+    oneLiner: 'Just ask. “Bb clarinet at 442.” Done.',
     newIn: '3.14',
     details: [
       'Type what you want in your own words at the top of Settings (swipe in from the left edge).',
