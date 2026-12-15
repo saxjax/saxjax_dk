@@ -70,11 +70,16 @@ jobs:
           set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
           cd $REMOTE_DIR
           mirror -R --verbose --parallel=4 dist/browser/ .
+          # An old /saxjaxtuner/ folder on the server shadows the Angular route;
+          # give it the root index.html (base href /) so it loads the current app.
+          put dist/browser/index.html -o saxjaxtuner/index.html
           bye
           EOF
 
       - name: Check live site
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' https://saxjax.dk/saxjaxtuner)
-          echo "https://saxjax.dk/saxjaxtuner → HTTP $code"
-          [ "$code" = 200 ]
+          for url in https://saxjax.dk/ https://saxjax.dk/saxjaxtuner/; do
+            main=$(curl -sL "$url" | grep -o 'main-[A-Z0-9]*\.js' | head -1)
+            echo "$url → $main"
+            curl -sL "https://saxjax.dk/$main" | grep -q 'New in 3.13' || { echo "::error::$url serves an old build"; exit 1; }
+          done

@@ -46,7 +46,8 @@ cat > "$tmp/askpass" <<'ASK'
 printf '%s\n' "$SAXJAX_SFTP_PW"
 ASK
 chmod 700 "$tmp/askpass"
-printf 'cd %s\nput -r dist/browser/* .\nbye\n' "$REMOTE_DIR" > "$tmp/batch"
+# The old /saxjaxtuner/ folder on the server shadows the route: give it the root index.html.
+printf 'cd %s\nput -r dist/browser/* .\n-mkdir saxjaxtuner\nput dist/browser/index.html saxjaxtuner/index.html\nbye\n' "$REMOTE_DIR" > "$tmp/batch"
 
 echo "Uploading dist/browser → $HOST:$REMOTE_DIR …"
 SAXJAX_SFTP_PW="$pw" SSH_ASKPASS="$tmp/askpass" SSH_ASKPASS_REQUIRE=force DISPLAY=:0 \
@@ -57,6 +58,9 @@ SAXJAX_SFTP_PW="$pw" SSH_ASKPASS="$tmp/askpass" SSH_ASKPASS_REQUIRE=force DISPLA
 unset pw
 
 # 5. Check live site
-code="$(curl -s -o /dev/null -w '%{http_code}' "$LIVE_URL")"
-echo "$LIVE_URL → HTTP $code"
-[[ "$code" == 200 ]] && echo "Deploy done." || { echo "Site check failed."; exit 1; }
+for url in https://saxjax.dk/ "$LIVE_URL/"; do
+  main="$(curl -sL "$url" | grep -o 'main-[A-Z0-9]*\.js' | head -1)"
+  curl -sL "https://saxjax.dk/$main" | grep -q 'New in 3.13' || { echo "$url still serves an old build."; exit 1; }
+  echo "$url OK"
+done
+echo "Deploy done."
