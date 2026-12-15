@@ -1,8 +1,9 @@
 /**
  * saxjax tuner — what the website shows.
  *
- * Only list what is in the current App Store version (3.13), plus features
+ * Only list what is in the current App Store version (3.14), plus features
  * explicitly marked `comingSoon` (merged in the app, not yet released).
+ * `newIn` shows a "New in x" badge.
  * Drill texts follow the app's own pedagogy catalog
  * (saxjaxTuner: ExercisePedagogyCatalog+CoreContent.swift).
  * Never use the word "chord" for BLEND. Never show a price (the App Store controls it).
@@ -45,6 +46,7 @@ export interface Feature {
   details: string[]
   examples?: Example[]
   comingSoon?: boolean
+  newIn?: string
   shot?: Shot
 }
 
@@ -85,7 +87,7 @@ export const SHOTS = {
 
 export const GALLERY: Shot[] = [SHOTS.tuner, SHOTS.drills, SHOTS.blend, SHOTS.quickTune, SHOTS.stats, SHOTS.coach]
 
-// ── Drills: exactly the 8 in app 3.13, in app order ───────────────
+// ── Drills: the 8 in the app, in app order ───────────────
 
 export const DRILLS: Drill[] = [
   {
@@ -280,24 +282,28 @@ export const FEATURES: Feature[] = [
     shot: SHOTS.drills,
   },
   {
-    id: 'display',
-    name: 'Readable from the stand',
-    icon: '👀',
-    oneLiner: 'A larger display with live pitch lanes.',
+    id: 'pitch',
+    name: 'Pitch you can trust',
+    icon: '🎯',
+    oneLiner: 'A rebuilt pitch detector: steadier and more precise.',
+    newIn: '3.14',
     details: [
-      'Twelve note lanes show every note you play as a live pitch trace.',
-      'Big enough to read from the music stand while you play.',
+      'YIN is now the default detector, rebuilt from the ground up for steadier, more precise readings.',
+      'The larger display follows your playing in real time and clears the moment you stop.',
+      'Prefer another detector? Choose PitchTap, YIN or HPS in Settings.',
     ],
     shot: SHOTS.tuner,
   },
   {
     id: 'audio',
-    name: 'Click-free audio',
+    name: 'Better sound',
     icon: '🎧',
-    oneLiner: 'Clean tones, stable AirPods/Bluetooth switching.',
+    oneLiner: 'AirPods stay in high quality. No clicks.',
+    newIn: '3.14',
     details: [
-      'Reference tones and drones start and stop without clicks.',
-      'Switching between AirPods, Bluetooth and the built-in mic stays stable.',
+      'Your AirPods stay in high-quality audio while the tuner runs, so music in other apps keeps sounding good.',
+      'Want the AirPods mic? Pick it in the audio routing sheet.',
+      'Reference tones and drones start and stop without clicks, and the audio recovers by itself when devices change.',
     ],
   },
   {
@@ -316,12 +322,12 @@ export const FEATURES: Feature[] = [
     name: 'Ask Settings',
     icon: '✨',
     oneLiner: 'Change settings by saying what you want.',
-    comingSoon: true,
+    newIn: '3.14',
     details: [
-      'Type what you want in plain language, in English or Danish, at the top of Settings (swipe in from the left edge).',
-      'Runs on-device with Apple Intelligence: private, works offline. Needs a device that supports Apple Intelligence.',
-      'It takes you to the right setting or proposes the change. You tap Apply, and you can Undo. Nothing changes without your OK.',
-      'Knows instrument transpositions and ranges, e.g. alto flute in G, sopranino in Eb.',
+      'Type what you want in your own words at the top of Settings (swipe in from the left edge).',
+      'It finds the right setting or proposes the change. You tap Apply, and you can Undo. Nothing changes without your OK.',
+      'Knows the range and transposition of 49 instruments. Tap “Show me” for a quick tutorial.',
+      'Runs on-device with Apple Intelligence: private and offline. Needs a device that supports Apple Intelligence.',
     ],
     examples: [
       { ask: 'calmer needle', result: 'Proposes more smoothing. Apply or skip.' },
