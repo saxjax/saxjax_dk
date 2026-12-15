@@ -1,8 +1,9 @@
 /**
  * saxjax tuner — what the website shows.
  *
- * Only list what is in the current App Store version (3.13), plus features
+ * Only list what is in the current App Store version (3.14), plus features
  * explicitly marked `comingSoon` (merged in the app, not yet released).
+ * `newIn` shows a "New in x" badge.
  * Drill texts follow the app's own pedagogy catalog
  * (saxjaxTuner: ExercisePedagogyCatalog+CoreContent.swift).
  * Never use the word "chord" for BLEND. Never show a price (the App Store controls it).
@@ -45,6 +46,7 @@ export interface Feature {
   details: string[]
   examples?: Example[]
   comingSoon?: boolean
+  newIn?: string
   shot?: Shot
 }
 
@@ -85,7 +87,7 @@ export const SHOTS = {
 
 export const GALLERY: Shot[] = [SHOTS.tuner, SHOTS.drills, SHOTS.blend, SHOTS.quickTune, SHOTS.stats, SHOTS.coach]
 
-// ── Drills: exactly the 8 in app 3.13, in app order ───────────────
+// ── Drills: the 8 in the app, in app order ───────────────
 
 export const DRILLS: Drill[] = [
   {
@@ -260,7 +262,7 @@ export const FEATURES: Feature[] = [
     id: 'quick-tune',
     name: 'Quick Tune',
     icon: '⚡',
-    oneLiner: 'Tune up fast, with a just-intonation drone.',
+    oneLiner: 'Tune up in seconds. Lock in with a drone.',
     details: [
       'A big, clear tuning view for the seconds before rehearsal.',
       'Turn on the drone and hear the interval lock in. Switch between just and equal.',
@@ -270,23 +272,25 @@ export const FEATURES: Feature[] = [
   },
   {
     id: 'range-temperament',
-    name: 'Your range & temperament',
-    icon: '🎹',
-    oneLiner: 'Every drill follows your instrument.',
+    name: 'Play. Score. Repeat.',
+    icon: '🎮',
+    oneLiner: 'Drills that listen, give you points, and keep you playing.',
     details: [
-      'Set your instrument range once. Drills only ask for notes you can play.',
-      'Choose your temperament and the drills follow it.',
+      'Every drill listens to you play and scores you right away. Short rounds, real points, more time with your instrument.',
+      'Drills follow your instrument range and your chosen temperament.',
     ],
     shot: SHOTS.drills,
   },
   {
-    id: 'display',
-    name: 'Readable from the stand',
-    icon: '👀',
-    oneLiner: 'A larger display with live pitch lanes.',
+    id: 'pitch',
+    name: 'Pitch you can trust',
+    icon: '🎯',
+    oneLiner: 'Steadier needle. Lets go the instant you stop.',
+    newIn: '3.14',
     details: [
-      'Twelve note lanes show every note you play as a live pitch trace.',
-      'Big enough to read from the music stand while you play.',
+      'YIN is now the default detector, rebuilt from the ground up for steadier, more precise readings.',
+      'The larger display follows your playing in real time and clears the moment you stop.',
+      'Prefer another detector? Choose PitchTap, YIN or HPS in Settings.',
     ],
     shot: SHOTS.tuner,
   },
@@ -295,16 +299,20 @@ export const FEATURES: Feature[] = [
     name: 'Click-free audio',
     icon: '🎧',
     oneLiner: 'Clean tones, stable AirPods/Bluetooth switching.',
+    newIn: '3.14',
     details: [
       'Reference tones and drones start and stop without clicks.',
       'Switching between AirPods, Bluetooth and the built-in mic stays stable.',
+      'Your AirPods stay in high-quality audio while the tuner runs, so music in other apps keeps sounding good.',
+      'Want the AirPods mic? Pick it in the audio routing sheet.',
+      'The audio recovers by itself when devices change.',
     ],
   },
   {
     id: 'stats',
     name: 'Practice stats & coach',
     icon: '📈',
-    oneLiner: 'See your intonation improve.',
+    oneLiner: "Proof you're getting better.",
     details: [
       'Streaks, practice time and accuracy trends by week, month and year.',
       'The practice coach points out your sharp and flat notes and suggests what to practise next.',
@@ -315,13 +323,13 @@ export const FEATURES: Feature[] = [
     id: 'ask-settings',
     name: 'Ask Settings',
     icon: '✨',
-    oneLiner: 'Change settings by saying what you want.',
-    comingSoon: true,
+    oneLiner: 'Just ask. “Bb clarinet at 442.” Done.',
+    newIn: '3.14',
     details: [
-      'Type what you want in plain language, in English or Danish, at the top of Settings (swipe in from the left edge).',
-      'Runs on-device with Apple Intelligence: private, works offline. Needs a device that supports Apple Intelligence.',
-      'It takes you to the right setting or proposes the change. You tap Apply, and you can Undo. Nothing changes without your OK.',
-      'Knows instrument transpositions and ranges, e.g. alto flute in G, sopranino in Eb.',
+      'Type what you want in your own words at the top of Settings (swipe in from the left edge).',
+      'It finds the right setting or proposes the change. You tap Apply, and you can Undo. Nothing changes without your OK.',
+      'Knows the range and transposition of 49 instruments. Tap “Show me” for a quick tutorial.',
+      'Runs on-device with Apple Intelligence: private and offline. Needs a device that supports Apple Intelligence.',
     ],
     examples: [
       { ask: 'calmer needle', result: 'Proposes more smoothing. Apply or skip.' },

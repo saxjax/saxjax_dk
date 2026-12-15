@@ -3,7 +3,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero__content">
-      <span class="hero__badge">New in 3.13</span>
+      <span class="hero__badge">New in 3.14</span>
       <h1 class="hero__title">saxjax tuner</h1>
       <p class="hero__promise">
         Most tuners tell you you're sharp or flat. saxjax tuner trains you to stop being sharp or flat.
@@ -66,6 +66,8 @@
           <span class="card__line">{{ feat.oneLiner }}</span>
           @if (feat.comingSoon) {
             <span class="card__badge card__badge--soon">Coming in the next update</span>
+          } @else if (feat.newIn) {
+            <span class="card__badge card__badge--soon">New in {{ feat.newIn }}</span>
           }
           <span class="card__more" aria-hidden="true">+</span>
         </button>
@@ -154,7 +156,7 @@
               </ul>
               <p class="detail__mastered"><strong>Mastered:</strong> {{ d.item.mastered }}</p>
               @if (d.item.status === 'experimental') {
-                <p class="detail__note">New and experimental in 3.13. Feedback welcome.</p>
+                <p class="detail__note">Experimental: feedback welcome.</p>
               }
             </div>
             @if (d.item.shot; as shot) {
@@ -170,6 +172,8 @@
               <p class="detail__line">{{ d.item.oneLiner }}</p>
               @if (d.item.comingSoon) {
                 <span class="card__badge card__badge--soon">Coming in the next update</span>
+              } @else if (d.item.newIn) {
+                <span class="card__badge card__badge--soon">New in {{ d.item.newIn }}</span>
               }
             </div>
           </header>
