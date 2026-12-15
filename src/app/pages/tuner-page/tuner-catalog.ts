@@ -296,14 +296,16 @@ export const FEATURES: Feature[] = [
   },
   {
     id: 'audio',
-    name: 'Better sound',
+    name: 'Click-free audio',
     icon: '🎧',
-    oneLiner: 'AirPods stay in high quality. No clicks.',
+    oneLiner: 'Clean tones, stable AirPods/Bluetooth switching.',
     newIn: '3.14',
     details: [
+      'Reference tones and drones start and stop without clicks.',
+      'Switching between AirPods, Bluetooth and the built-in mic stays stable.',
       'Your AirPods stay in high-quality audio while the tuner runs, so music in other apps keeps sounding good.',
       'Want the AirPods mic? Pick it in the audio routing sheet.',
-      'Reference tones and drones start and stop without clicks, and the audio recovers by itself when devices change.',
+      'The audio recovers by itself when devices change.',
     ],
   },
   {
