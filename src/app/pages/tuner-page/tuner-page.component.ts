@@ -1,189 +1,131 @@
-import { NgClass } from '@angular/common'
-import { Component } from '@angular/core'
+import { animate, group, query, style, transition, trigger } from '@angular/animations'
+import { Component, ElementRef, HostListener, computed, signal, viewChild } from '@angular/core'
 import { routeTransition } from '../../animations/route-transition'
 import { StageBackgroundComponent } from './stage-background/stage-background.component'
-import {
-  exercisesByTier,
-  featuresByCategory,
-  visibleExercises,
-  visibleFeatures,
-  type Exercise,
-  type Feature,
-} from './tuner-catalog'
+import { DRILLS, FEATURES, GALLERY, SHOTS, type Drill, type Feature, type Shot } from './tuner-catalog'
+
+type Detail =
+  | { kind: 'drill'; id: string; item: Drill }
+  | { kind: 'feature'; id: string; item: Feature }
+  | { kind: 'shot'; id: string; item: Shot; index: number }
+
+const reducedMotion = (): boolean =>
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Backdrop fades; panel scales up from the clicked card (transform-origin set in the template). */
+const detailAnimation = trigger('detail', [
+  transition(
+    ':enter',
+    [
+      style({ opacity: 0 }),
+      query('.detail__panel', style({ opacity: 0, transform: 'scale(0.6)' })),
+      group([
+        animate('{{ fade }}ms ease-out', style({ opacity: 1 })),
+        query(
+          '.detail__panel',
+          animate('{{ grow }}ms cubic-bezier(0.2, 0.9, 0.3, 1.1)', style({ opacity: 1, transform: 'none' }))
+        ),
+      ]),
+    ],
+    { params: { fade: 200, grow: 280 } }
+  ),
+  transition(
+    ':leave',
+    [
+      group([
+        query('.detail__panel', animate('{{ fade }}ms ease-in', style({ opacity: 0, transform: 'scale(0.85)' }))),
+        animate('{{ fade }}ms ease-in', style({ opacity: 0 })),
+      ]),
+    ],
+    { params: { fade: 180 } }
+  ),
+])
 
 @Component({
   selector: 'tuner-page',
   templateUrl: './tuner-page.component.html',
   styleUrl: './tuner-page.component.scss',
-  imports: [NgClass, StageBackgroundComponent],
-  animations: [routeTransition],
+  imports: [StageBackgroundComponent],
+  animations: [routeTransition, detailAnimation],
 })
 export class TunerPageComponent {
-  readonly exercises = visibleExercises()
-  readonly features = visibleFeatures()
-
-  readonly coreExercises = exercisesByTier('core')
-  readonly advancedExercises = exercisesByTier('advanced')
-  readonly gameTheoryExercises = exercisesByTier('game-theory')
-
-  readonly intelligenceFeatures = featuresByCategory('intelligence')
-  readonly tuningFeatures = featuresByCategory('tuning')
-  readonly audioFeatures = featuresByCategory('audio')
-  readonly analyticsFeatures = featuresByCategory('analytics')
-  readonly cloudFeatures = featuresByCategory('cloud')
-
   readonly appStoreUrl = 'https://apps.apple.com/app/id1257573809'
+  readonly drills = DRILLS
+  readonly features = FEATURES
+  readonly gallery = GALLERY
+  readonly heroShot = SHOTS.tuner
 
-  readonly quickStartSteps = [
-    {
-      title: 'Start Recording',
-      detail:
-        'Open the tuner and swipe down to start recording. The app begins collecting pitch plots across all 12 chromatic lanes in real time.',
-    },
-    {
-      title: 'Play Your Material',
-      detail:
-        'Play long tones, scales, or repertoire. Pitch points are logged per note lane so you can see stability, drift, and intonation patterns over time.',
-    },
-    {
-      title: 'Change The View',
-      detail:
-        'Swipe up to cycle view modes while practicing, then use the timeline ruler to inspect where intonation changed during the session.',
-    },
-    {
-      title: 'Review And Loop',
-      detail:
-        'In playback mode, scrub the session timeline, set A/B loop points, and use ±1s or ±5s jog controls to repeat difficult passages precisely.',
-    },
-  ]
+  readonly detail = signal<Detail | null>(null)
+  readonly origin = signal('50% 50%')
+  readonly motion = computed(() => (reducedMotion() ? { fade: 0, grow: 0 } : { fade: 200, grow: 280 }))
 
-  readonly swipeActions = [
-    { gesture: 'Swipe Down', action: 'Start/stop recording. In playback mode, swipe down exits playback.' },
-    { gesture: 'Swipe Up', action: 'Cycle through tuner view modes.' },
-    { gesture: 'Swipe Right (left edge)', action: 'Open Settings (start near the left edge, below the top bars).' },
-    { gesture: 'Swipe Left (right edge)', action: 'Open Analytics (start near the right edge, below the top bars).' },
-    {
-      gesture: 'Swipe Left (center area)',
-      action: 'Open Exercise Overview when the swipe starts away from both edges and below the top bars.',
-    },
-  ]
+  private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton')
+  private trigger: HTMLElement | null = null
 
-  readonly capabilityHighlights = [
-    'Timeline tap-to-jump navigation for fast review of any point in your session.',
-    'Playback transport with speed options (0.5x, 1.0x, 2.0x).',
-    'A/B loop markers for focused repetition and comparison.',
-    'Original versus corrected playback mode for listening analysis when audio is available.',
-  ]
-
-  readonly quickViewIcons = [
-    {
-      key: 'kammertone',
-      mark: '440',
-      name: 'Reference Pitch',
-      action: 'Opens the kammertone slider to set concert pitch (for example A=440 Hz).',
-    },
-    {
-      key: 'tolerance',
-      mark: '±',
-      name: 'Tolerance',
-      action: 'Opens cents tolerance control to decide how strict in-tune detection should be.',
-    },
-    {
-      key: 'history',
-      mark: '≋',
-      name: 'History Mode',
-      action: 'Opens history mode panel (Compact, Relative, or Hide timeline view).',
-    },
-    {
-      key: 'transpose',
-      mark: 'C/Bb',
-      name: 'Transpose',
-      action: 'Opens transposition slider to match your instrument key.',
-    },
-    {
-      key: 'sound',
-      mark: ')))',
-      name: 'Response Tone',
-      action: 'Toggles response tone on or off.',
-    },
-    {
-      key: 'interval',
-      mark: 'P5',
-      name: 'Response Interval',
-      action: 'Opens interval slider for response tone interval in semitones.',
-    },
-    {
-      key: 'analytics',
-      mark: '7d',
-      name: 'Analytics',
-      action: 'Opens practice analytics dashboard.',
-    },
-    {
-      key: 'ml',
-      mark: 'ML',
-      name: 'Practice Intelligence',
-      action: 'Opens ML-powered practice insights.',
-    },
-    {
-      key: 'journey',
-      mark: '▮▮▮',
-      name: 'Journey Meter',
-      action: 'Opens musician journey progression.',
-    },
-  ]
-
-  readonly stats = {
-    exercises: this.exercises.length,
-    algorithms: 5,
-    instruments: 10,
-    levels: 11,
+  isOpen(id: string): boolean {
+    return this.detail()?.id === id
   }
 
-  readonly screenshots = [
-    {
-      src: 'assets/images/screenshots/tuner-main.png',
-      alt: 'Chromatic tuner view showing twelve note lanes with real-time pitch detection',
-      caption: 'Twelve chromatic lanes show every note in real time — pitch accuracy you can actually read.',
-    },
-    {
-      src: 'assets/images/screenshots/hunt-exercise.png',
-      alt: 'Hunt ear-training exercise showing hidden target note with scoring',
-      caption: 'HUNT: find and lock the hidden target note using nothing but your ears.',
-    },
-    {
-      src: 'assets/images/screenshots/hunt-gameplay.png',
-      alt: 'Hunt exercise gameplay with real-time scoring and adaptive difficulty',
-      caption: 'Real-time scoring, adaptive difficulty, and ML-targeted note selection.',
-    },
-    {
-      src: 'assets/images/screenshots/audio-mixer.png',
-      alt: 'Audio mixer control panel with input faders and device profiles',
-      caption: 'DAW-style floating mixer with input/output faders and per-device mic profiles.',
-    },
-  ]
-
-  activeScreenshot = 0
-
-  selectScreenshot(index: number): void {
-    this.activeScreenshot = index
+  openDrill(drill: Drill, event: Event): void {
+    this.open({ kind: 'drill', id: drill.id, item: drill }, event)
   }
 
-  statusLabel(status: Exercise['status'] | Feature['status']): string {
-    switch (status) {
-      case 'released':
-        return ''
-      case 'verified':
-        return 'VERIFIED'
-      case 'experimental':
-        return 'EXPERIMENTAL'
-      case 'aspiring':
-        return 'ASPIRING'
-      case 'beta':
-        return 'BETA'
-      case 'coming-soon':
-        return 'SOON'
-      default:
-        return ''
+  openFeature(feature: Feature, event: Event): void {
+    this.open({ kind: 'feature', id: feature.id, item: feature }, event)
+  }
+
+  openShot(index: number, event: Event): void {
+    this.open({ kind: 'shot', id: `shot-${index}`, item: this.gallery[index], index }, event)
+  }
+
+  stepShot(delta: number): void {
+    const d = this.detail()
+    if (d?.kind !== 'shot') return
+    const index = (d.index + delta + this.gallery.length) % this.gallery.length
+    this.detail.set({ kind: 'shot', id: `shot-${index}`, item: this.gallery[index], index })
+  }
+
+  close(): void {
+    if (!this.detail()) return
+    this.detail.set(null)
+    this.trigger?.focus()
+    this.trigger = null
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKey(event: KeyboardEvent): void {
+    if (!this.detail()) return
+    if (event.key === 'Tab') this.trapFocus(event)
+    else if (event.key === 'Escape') this.close()
+    else if (event.key === 'ArrowRight') this.stepShot(1)
+    else if (event.key === 'ArrowLeft') this.stepShot(-1)
+  }
+
+  /** Keep Tab inside the open dialog. */
+  private trapFocus(event: KeyboardEvent): void {
+    const panel = this.closeButton()?.nativeElement.closest('.detail__panel')
+    if (!panel) return
+    const focusable = Array.from(panel.querySelectorAll<HTMLElement>('button, a[href]'))
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
     }
+  }
+
+  private open(detail: Detail, event: Event): void {
+    const el = event.currentTarget as HTMLElement
+    this.trigger = el
+    const r = el.getBoundingClientRect()
+    // Panel is centred in the viewport; grow it out of the clicked element.
+    const x = r.left + r.width / 2 - window.innerWidth / 2
+    const y = r.top + r.height / 2 - window.innerHeight / 2
+    this.origin.set(`calc(50% + ${Math.round(x)}px) calc(50% + ${Math.round(y)}px)`)
+    this.detail.set(detail)
+    setTimeout(() => this.closeButton()?.nativeElement.focus())
   }
 }
