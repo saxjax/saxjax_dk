@@ -86,5 +86,5 @@ jobs:
           for url in https://saxjax.dk/ https://saxjax.dk/saxjaxtuner/; do
             main=$(curl -sL "$url" | grep -o 'main-[A-Z0-9]*\.js' | head -1)
             echo "$url → $main"
-            curl -sL "https://saxjax.dk/$main" | grep -q 'New in 3.13' || { echo "::error::$url serves an old build"; exit 1; }
+            [ "$main" = "$(grep -o 'main-[A-Z0-9]*\.js' dist/browser/index.html | head -1)" ] || { echo "::error::$url serves an old build"; exit 1; }
           done
