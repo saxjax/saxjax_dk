@@ -31,6 +31,7 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -60,6 +61,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
       - name: Upload to one.com (overwrite, no delete)
+        timeout-minutes: 8
         env:
           LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: |
@@ -67,6 +69,9 @@ jobs:
           echo "$SFTP_HOST_KEY" > ~/.ssh/known_hosts
           lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" <<EOF
           set cmd:fail-exit true
+          set net:timeout 30
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
           set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
           cd $REMOTE_DIR
           mirror -R --verbose --parallel=4 dist/browser/ .
