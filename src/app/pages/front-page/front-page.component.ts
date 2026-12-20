@@ -3,7 +3,7 @@ import { Component } from '@angular/core'
 @Component({
   selector: 'app-front-page',
   standalone: true,
-  template: `<main class="front" lang="da">
+  template: `<div class="front" lang="da">
 <section class="hero" aria-labelledby="front-title">
 <div class="copy">
 <p class="label">SAXJAX TUNER · TIL SAXOFON OG ANDRE BLÆSERE</p>
@@ -11,7 +11,7 @@ import { Component } from '@angular/core'
 <p class="intro">Følg tonehøjden, mens du spiller. Brug referencetonen til at høre forskellen, og øv dig i at finde den rene tone med HUNT.</p>
 <div class="actions"><a class="primary" href="https://apps.apple.com/app/id1257573809">Hent i App Store <span aria-hidden="true">↗</span></a><a href="/saxjaxtuner/">Se tuneren i brug</a></div>
 </div>
-<figure><img src="/assets/images/app-313/tuner.jpg" alt="Saxjax Tuner viser tonehøjden som kurver på hver tonespor." fetchpriority="high"><figcaption>Fra Saxjax Tuner: Se, hvordan tonehøjden bevæger sig, mens du spiller.</figcaption></figure>
+<figure><img src="/assets/images/app-313/tuner.jpg" alt="Saxjax Tuner viser tonehøjden som kurver på hvert tonespor." fetchpriority="high"><figcaption>Fra Saxjax Tuner: Se, hvordan tonehøjden bevæger sig, mens du spiller.</figcaption></figure>
 </section>
 <nav class="more" aria-label="Mere fra Saxjax">
 <a href="/saxjaxtuner/#drills-title"><strong>Øvelser og vejledning</strong><span>Se, hvad du kan øve, og hvordan øvelserne virker.</span></a>
@@ -19,7 +19,7 @@ import { Component } from '@angular/core'
 <a href="/products"><strong>Produkter</strong><span>Se de øvrige værktøjer fra Saxjax.</span></a>
 </nav>
 <footer><a href="/about">Om Jakob</a><a href="mailto:dev@saxjax.dk">Support</a><a href="/privacy-policy.html">Privatlivspolitik</a></footer>
-</main>`,
+</div>`,
   styles: [`:host{display:block;color-scheme:dark}
 .front{font:400 1rem/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at 80% 6%,#102d50 0,transparent 58%),#0a0a18;color:#f0f0f5;padding:clamp(1.25rem,5vw,4.5rem);box-sizing:border-box}
 .hero,.more,footer{max-width:76rem;margin-inline:auto}.hero{display:grid;align-items:center;gap:clamp(2rem,6vw,5rem)}
