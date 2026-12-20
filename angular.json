@@ -53,6 +53,19 @@
               ],
               "outputHashing": "all"
             },
+            "marketing-preview": {
+              "prerender": {
+                "discoverRoutes": false,
+                "routesFile": "src/prerender-marketing-routes.txt"
+              },
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                { "glob": "privacy-policy.html", "input": "src/static", "output": "/" },
+                { "glob": "robots.txt", "input": "src/static", "output": "/" },
+                { "glob": "sitemap.xml", "input": "src/static", "output": "/" }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
