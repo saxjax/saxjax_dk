@@ -4,7 +4,7 @@ import { Component } from '@angular/core'
   selector: 'app-front-page',
   standalone: true,
   template: `<div class="front" lang="da">
-<header class="brand"><div><p class="label">APPS FRA JAKOB SKOV SØNDERGÅRD</p><p class="wordmark">Saxjax<span>.</span></p></div><a href="#apps">Se alle apps <span aria-hidden="true">↓</span></a></header>
+<header class="brand"><div><p class="label">APPS FRA JAKOB SKOV SØNDERGÅRD</p><p class="wordmark">Saxjax<span>.</span></p></div><a href="#apps">Se flere apps <span aria-hidden="true">↓</span></a></header>
 <section class="hero" aria-labelledby="front-title">
 <div class="copy">
 <p class="label">FLAGSKIBET · SAXJAX TUNER</p>
@@ -22,6 +22,7 @@ import { Component } from '@angular/core'
 <article><p class="label">LÆRING · iOS</p><h3>Den Lille Tabel</h3><p>En lille app til at øve gangetabellerne.</p><a href="https://apps.apple.com/dk/app/saxjax-den-lille-tabel/id1602361785">Se Den Lille Tabel i App Store</a></article>
 <article><p class="label">HVERDAG</p><h3>Colorfull Todolist</h3><p>En farverig opgaveliste til hverdagens gøremål.</p></article>
 </div>
+<article class="partner" aria-labelledby="swingtime-title"><p class="label">PÅ VEJ</p><h3 id="swingtime-title">Swingtime</h3><p>Noder og øvelyd samlet ét sted.</p></article>
 <aside class="partner" aria-labelledby="notio-title"><p class="label">SAMARBEJDE · WEBAPP</p><h3 id="notio-title">Notio</h3><p>Gå på opdagelse i musikkens skalaer med klaviatur og noder.</p><a href="https://notio-novia-fi.netlify.app/">Åbn Notio i browseren</a></aside>
 </section>
 <footer><a href="/about">Om Jakob</a><a href="/music">Musik</a><a href="/products">Produktoversigt</a><a href="mailto:dev@saxjax.dk">Support</a><a href="/privacy-policy.html">Privatlivspolitik</a></footer>
