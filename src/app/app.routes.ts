@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router'
+import { FrontPageComponent } from './pages/front-page/front-page.component'
 import { MainPageComponent } from './pages/main-page/main-page.component'
 import { MusicPageComponent } from './pages/music-page/music-page.component'
 import { NotioPageComponent } from './pages/notio-page/notio-page.component'
@@ -8,7 +9,7 @@ import { ProductsPageComponent } from './pages/products-page/products-page.compo
 import { TunerPageComponent } from './pages/tuner-page/tuner-page.component'
 
 export const routes: Routes = [
-  { path: '', component: MainPageComponent },
+  { path: '', component: FrontPageComponent, title: 'Saxjax | Tuner og intonationstræning til blæsere' },
   { path: 'saxjaxtuner', component: TunerPageComponent },
   { path: 'about', component: MainPageComponent },
   { path: 'music', component: MusicPageComponent },
