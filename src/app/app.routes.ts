@@ -9,8 +9,14 @@ import { ProductsPageComponent } from './pages/products-page/products-page.compo
 import { TunerPageComponent } from './pages/tuner-page/tuner-page.component'
 
 export const routes: Routes = [
-  { path: '', component: FrontPageComponent, title: 'Saxjax | Tuner og intonationstræning til blæsere' },
-  { path: 'saxjaxtuner', component: TunerPageComponent },
+  {
+    path: '', component: FrontPageComponent, title: 'Saxjax | Apps til musik og øvning',
+    data: { canonical: 'https://saxjax.dk/', description: 'Saxjax bygger apps til musik og øvning. Se Saxjax Tuner til saxofon og andre blæsere, og læs om Swingtime, der er på vej.' },
+  },
+  {
+    path: 'saxjaxtuner', component: TunerPageComponent, title: 'Saxjax Tuner | Saxophone Tuner & Intonation Practice',
+    data: { canonical: 'https://saxjax.dk/saxjaxtuner/', description: 'Chromatic tuner and intonation practice for saxophone and other wind instruments. See live pitch traces and practice with reference tones.' },
+  },
   { path: 'about', component: MainPageComponent },
   { path: 'music', component: MusicPageComponent },
   { path: 'products', component: ProductsPageComponent },
