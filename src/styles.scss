@@ -167,3 +167,13 @@ main {
 //   display: flex;
 //   flex-direction: column;
 // }
+
+/* The tuner-led homepage keeps the shared navigation, not its stage photo. */
+app-root main.main:has(app-front-page) > top-menu {
+  height: auto;
+}
+
+app-root main.main:has(app-front-page) > top-menu .main-menu__image-header {
+  background-image: none;
+  display: none;
+}
