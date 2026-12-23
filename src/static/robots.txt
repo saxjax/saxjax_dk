@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saxjax.dk/sitemap.xml
